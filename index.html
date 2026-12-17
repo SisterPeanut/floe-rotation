@@ -229,11 +229,7 @@ async function getText(name){ const r = await fetch("data/" + name); if (!r.ok) 
 async function save(name){
   if (!window.claude) { const a = document.createElement("a"); a.href = "data/" + name; a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }  // normal website (GitHub Pages)
   try {
-    if (name.endsWith(".zip")) {
-      if (!dl) { toast("Downloads are not available here: get " + name + " from the GitHub site"); return; }
-      const r = await fetch("data/" + name); if (!r.ok) throw new Error(r.status);
-      await dl.save({filename: name, data: await r.blob()}); toast("Saved " + name); return;
-    }
+    if (name.endsWith(".zip")) { toast(name + " is on the public site: sisterpeanut.github.io/floe-rotation/data/" + name); return; }
     const text = await getText(name);
     if (dl) { await dl.save({filename: name, data: text}); toast("Saved " + name); return; }
     await navigator.clipboard.writeText(text); toast("Downloads are not available here, so " + name + " was copied to the clipboard");
