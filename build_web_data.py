@@ -24,7 +24,7 @@ to3413 = Transformer.from_crs("EPSG:4326", "EPSG:3413", always_xy=True)
 EXP = "Canada–Sweden Arctic Ocean 2026 expedition (icebreaker Oden)"
 EXP_NOTE = ("Deployed during the Canada–Sweden Arctic Ocean 2026 expedition. Ice thickness measurements and "
             "GoPro footage were collected on this floe; links will be added here.")
-ASK_NOTE = "No thickness or imagery yet. We will ask the deploying group for ice thickness, floe size and photos."
+ASK_NOTE = "No thickness or photos yet. We will ask the deploying group for ice thickness, floe size and photos."
 INFO = {
     "F1": dict(region="Fram Strait", group="CIRFA (UiT)", quality="high",
                story="Three buoys deployed on 26 Apr 2022, 2.3–4.5 km apart. Rigid for 15 days.",
@@ -39,7 +39,7 @@ INFO = {
     "F3": dict(region="North of Svalbard", group="Chalmers", quality="high",
                story="806 m apart, steady to ±2 m for 11 days, while the floe turned between −40° and +145°.",
                caveats=[],
-               extra="No thickness or imagery yet. We will ask Leif at Chalmers for data on this floe.", exp=False),
+               extra="No thickness or photos yet. We will ask Leif at Chalmers for data on this floe.", exp=False),
     "F4": dict(region="North of Svalbard", group="SvalMIZ-24", quality="medium",
                story="Only 58 m apart, so GPS noise gives about ±3.5° angle noise. Smooth before use.",
                caveats=["Separation drops from 55 to 45 m on 23–24 Apr, probably a crack; the segment ends there."],
@@ -101,6 +101,60 @@ def land_and_grid():
     return dict(land=paths, grid=grid, mask_mask_note="AMSR2 6.25 km land mask (EPSG:3411 grid, drawn in EPSG:3413)")
 
 
+SENS = {"s1_ew": "Sentinel-1 radar (EW)", "s1_iw": "Sentinel-1 radar (IW)", "s2": "Sentinel-2 optical",
+        "modis": "MODIS optical 250 m"}
+CLEAR = 30  # % cloud cover counted as clear
+
+
+def satellite(fl):
+    """Per-floe satellite summary + downloadable image list (from satellite/floe_sat_inventory.py)."""
+    s = pd.read_csv(f"{ROT}/satellite/floe_sat_images.csv", parse_dates=["time"])
+    s = s[s.floe == fl].sort_values("time")
+    rows = s.assign(window="rigid period")
+    o = f"{ROT}/satellite/oden_first10days_images.csv"
+    first = None
+    if os.path.exists(o):
+        d = pd.read_csv(o, parse_dates=["image_time_start", "deployed"])
+        d = d[d.floe == fl]
+        if len(d):
+            dep = d.deployed.iloc[0]
+            first = dict(deployed=str(dep)[:16], buoy=d.buoy.iloc[0], windows=[])
+            for w in (5, 10):
+                x = d[d.days_after_deploy <= w]
+                first["windows"].append(dict(days=w, radar=int(x.image_sensor.str.startswith("s1").sum()),
+                                             s2=int((x.image_sensor == "s2").sum()),
+                                             modis=int((x.image_sensor == "modis").sum()),
+                                             clear=int(((x.image_sensor != "s1_ew") & (x.image_sensor != "s1_iw")
+                                                        & (x.image_cloud_cover < CLEAR)).sum())))
+            first["radar_days"] = [round(v, 1) for v in d[d.image_sensor.str.startswith("s1")].days_after_deploy]
+            extra = d[~d.image_id.isin(s.image_id)].rename(columns={
+                "image_id": "image_id", "image_sensor": "sensor", "image_platform": "platform",
+                "image_time_start": "time", "image_cloud_cover": "cloud_cover", "image_download_url": "download_url"})
+            extra["size_mb"] = (extra.image_size_bytes / 1e6).round(1)
+            extra["buoys"] = extra.buoy
+            rows = pd.concat([rows, extra.assign(window="first 10 days after deployment")])
+    rows = rows.sort_values("time")
+    rows["sensor_name"] = rows.sensor.map(SENS)
+    rows["cloud_cover"] = rows.cloud_cover.where(~rows.sensor.str.startswith("s1")).round(1)
+    out = rows[["image_id", "sensor_name", "platform", "time", "cloud_cover", "size_mb", "buoys", "window",
+                "download_url"]].rename(columns={"sensor_name": "sensor", "cloud_cover": "cloud_cover_pct",
+                                                 "buoys": "buoys_in_image"})
+    fn = f"{fl}_satellite_images.csv"
+    out.to_csv(f"{DATA}/{fn}", index=False)
+    by = []
+    for k, name in SENS.items():
+        x = s[s.sensor == k]
+        if not len(x):
+            continue
+        opt = not k.startswith("s1")
+        clear = x[x.cloud_cover < CLEAR] if opt else x
+        by.append(dict(name=name, n=len(x), clear=len(clear) if opt else None,
+                       days=sorted({t.strftime("%d %b") for t in clear.time},
+                                   key=lambda v: pd.Timestamp(v + " 2000")) if k != "modis" else None))
+    return dict(by=by, first=first, file=dict(name=fn, rows=len(out),
+                                               what="satellite images over the floe, with download links"))
+
+
 def main():
     floes = pd.read_csv(f"{ROT}/floes.csv", parse_dates=["start", "end"])
     rot = pd.read_parquet(f"{ROT}/rotation_set.parquet")
@@ -157,6 +211,7 @@ def main():
         rcsv["lon_centre"] = (rcsv.lon_centre + 180) % 360 - 180
         rcsv.round(4).to_csv(f"{DATA}/{fl}_rotation.csv", index=False)
         info = INFO[fl]
+        sat = satellite(fl)
         out.append(dict(id=fl, campaign=f.campaign, buoys=buoys, n=int(f.n_buoys),
                         start=str(f.start)[:16], end=str(f.end)[:16],
                         days=r((f.end - f.start) / pd.Timedelta("1D"), 1),
@@ -167,7 +222,9 @@ def main():
                         files=[dict(name=f"{fl}_rotation.csv", rows=len(rcsv),
                                     what="hourly rotation of every segment"),
                                dict(name=f"{fl}_buoys.csv", rows=len(bdf),
-                                    what="hourly buoy positions (lat/lon + EPSG:3413)")],
+                                    what="hourly buoy positions (lat/lon + EPSG:3413)"),
+                               sat["file"]],
+                        sat=dict(by=sat["by"], first=sat["first"]),
                         **info))
     for fn in ("floes.csv", "pair_segments.csv", "triplet_segments.csv"):
         shutil.copy(f"{ROT}/{fn}", f"{DATA}/{fn}")

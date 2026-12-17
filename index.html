@@ -72,6 +72,11 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500}
 .box h4{margin:0 0 4px;font:600 15px Inter}
 .box.odn{background:none;border:1.5px solid var(--redt)}
 .box ul{margin:4px 0 0;padding-left:18px}
+.sat{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+.sat td{padding:3px 0;vertical-align:top;border-top:1px solid rgba(0,0,0,.07)}
+.sat td.n{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}
+.sat .d{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.box small{color:var(--mute);font-size:13px}
 .dls{display:flex;flex-wrap:wrap;gap:8px}
 .dls small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .prim small{color:#ffe1e2}
@@ -173,7 +178,7 @@ footer a{color:#fff}
   <h2>Data files</h2>
   <div class="cols">
    <div>
-    <p>Each floe above has its own two files. The whole catalogue is here:</p>
+    <p>Each floe above has its own files: rotation, buoy positions and a list of satellite images. The whole catalogue is here:</p>
     <div class="dls" id="catdl"></div>
     <h3 style="margin-top:22px">Columns in the rotation files</h3>
     <div class="scroll"><table><tbody>
@@ -193,6 +198,7 @@ footer a{color:#fff}
      <li>OpenMetBuoy archive (<code>Moa_Inertial/processed_OMB</code>, 21 campaigns, 242 buoys).</li>
      <li>OMB fleet page <a href="https://sisterpeanut.github.io/omb-fleet/">sisterpeanut.github.io/omb-fleet</a>: 13 OMBs and SIMB3 841360 / 844370, snapshot of 14 Dec 2026.</li>
      <li>Map land mask: AMSR2 6.25 km grid.</li>
+     <li>Satellite images: Copernicus Sentinel-1 and Sentinel-2 (ESA, via the Copernicus Data Space Ecosystem) and NASA MODIS Terra/Aqua 250 m, matched to the buoys (image within 2 h of a GPS fix, buoy inside the footprint) by the OMB data catalogue. The <code>F&lt;n&gt;_satellite_images.csv</code> files list product names, times, cloud cover and download links; Sentinel downloads need a free Copernicus account, MODIS a free NASA Earthdata login.</li>
     </ul>
     <h3 style="margin-top:18px">Rebuild</h3>
     <p>In <code>Moa_Inertial/floe_rotation/</code> with the OMB conda environment:</p>
@@ -291,6 +297,18 @@ function render(){
     [Math.round(maxrot.v) + "°", `largest rotation (${maxrot.id})`]
   ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("");
   $("jump").innerHTML = F.map(f => `<a href="#${f.id.toLowerCase()}">${f.id} · ${esc(f.group)}</a>`).join("");
+  const satBox = f => {
+    if (!f.sat || !f.sat.by.length) return "";
+    const rows = f.sat.by.map(b => `<tr><td>${esc(b.name)}${b.days ? `<span class="d">${b.clear === null ? "" : "clear: "}${b.days.map(esc).join(", ")}</span>` : ""}</td><td class="n">${b.n}${b.clear !== null ? ` <small>(${b.clear} clear)</small>` : ""}</td></tr>`).join("");
+    let first = "";
+    if (f.sat.first) {
+      const w = f.sat.first.windows.map(x => `first ${x.days} days: ${x.radar} radar${x.s2 ? `, ${x.s2} Sentinel-2` : ""}, ${x.modis} MODIS${x.clear ? ` (${x.clear} clear)` : " (none clear)"}`).join("; ");
+      first = `<p style="margin:8px 0 0"><b>After deployment</b> (${esc(short(f.sat.first.buoy))}, ${esc(fmtD(f.sat.first.deployed))}): ${esc(w)}. Radar on day ${f.sat.first.radar_days.map(d => d.toFixed(1)).join(", ")}.</p>`;
+    }
+    return `<div class="box"><h4>Satellite images</h4>Images taken over the floe during the rigid period. Clear means under 30 % cloud.
+      <table class="sat">${rows}</table>${first}
+      <small>${f.exp ? "Sentinel-2 does not image this far north this late in the season, so these floes rely on radar. " : ""}Image list with download links: ${esc(f.id)}_satellite_images.csv below. Images: Copernicus Sentinel-1/-2 (ESA) and NASA MODIS, matched to the buoys in the OMB data catalogue.</small></div>`;
+  };
   $("list").innerHTML = F.map(f => {
     const tri = f.segs.some(s => s.kind === "triplet");
     const ql = {high:"High quality", medium:"Usable, see notes"}[f.quality] || f.quality;
@@ -310,7 +328,8 @@ function render(){
          <dt>Angle noise</dt><dd>about ${f.noise < 0.1 ? "<0.1" : f.noise.toFixed(1)}°</dd>
          <dt>Position</dt><dd>${f.lat.toFixed(1)}°N, ${Math.abs(f.lon).toFixed(1)}°${f.lon < 0 ? "W" : "E"}</dd>
         </dl>
-        <div class="box ${f.exp ? "odn" : ""}"><h4>${f.exp ? "Thickness and GoPro data" : "Thickness and imagery"}</h4>${esc(f.extra)}</div>
+        <div class="box ${f.exp ? "odn" : ""}"><h4>${f.exp ? "Thickness and GoPro data" : "Thickness and photos"}</h4>${esc(f.extra)}</div>
+        ${satBox(f)}
         ${f.caveats.length ? `<div class="box"><h4>Keep in mind</h4><ul>${f.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
        </div>
        <div>
