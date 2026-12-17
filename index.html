@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floe rotation sets</title>
+<meta name="claude:search" content="A catalogue of sea-ice floes where two or three drifting buoys stayed rigidly together, so the floe's rotation can be measured. Each floe has its buoys, rigid period, rotation chart, caveats and downloadable CSV files, plus a polar stereographic map of where the floes drifted. Like a dataset landing page or buoy fleet dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08141b);--ink:light-dark(#0d1b22,#e8f0f3);--mute:light-dark(#4a5c66,#9fb3bd);
+--line:light-dark(#d5e0e5,#1f3440);--zone:light-dark(#eef4f6,#0f2029);
+--sea:#0b2e3f;--sea2:#123f55;--ice:#f3f8fa;--land:#4f6b78;--red:#d7262e;--redt:light-dark(#b31c23,#ff6b70);
+--ok:light-dark(#0d6b4f,#5fd3a5);--warn:light-dark(#8a5a00,#ffc65c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:700}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:.92em}
+button,.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--redt)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prim{background:var(--red);border-color:var(--red);color:#fff}
+.prim:hover{background:#b31c23;border-color:#b31c23}
+
+/* top band */
+#top{background:var(--sea);color:var(--ice);padding-top:14px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;margin-bottom:clamp(20px,3vw,36px);font-size:15px}
+nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
+nav a{color:#c9dde5;text-decoration:none;padding:10px 0}
+nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:18px;color:#c9dde5;max-width:56ch;margin:16px 0 24px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2b5468}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid #2b5468}
+.figs b{display:block;font:700 clamp(30px,4vw,42px)/1 "Inter Tight";color:#fff}
+.figs b i{font-style:normal;color:#ff8a8f}
+.figs span{font-size:14px;color:#a9c3ce}
+#map{width:100%;height:auto;display:block;background:var(--sea2);border-radius:10px}
+#map .land{fill:var(--land);stroke:#7f9aa6;stroke-width:.6;vector-effect:non-scaling-stroke}
+#map .grid{fill:none;stroke:#3a6579;stroke-width:.8;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+#map .glab{fill:#86a7b5;font-size:42px}
+#map .trk{fill:none;stroke:#ff8a8f;stroke-width:2.2;vector-effect:non-scaling-stroke}
+#map .dot{fill:var(--red);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
+#map .flab{fill:#fff;font:700 50px "Inter Tight",sans-serif;cursor:pointer;paint-order:stroke;stroke:var(--sea2);stroke-width:12px}
+#map .rlab{fill:#cfe0e7;font-size:40px;font-style:italic}
+.mapnote{font-size:13px;color:#a9c3ce;margin-top:8px}
+
+/* floe list */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 28px}
+.jump a{padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.jump a:hover{border-color:var(--redt)}
+.floe{border-top:2px solid var(--ink);padding:26px 0 34px}
+.fhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.fid{font:700 44px/1 "Inter Tight";color:var(--redt)}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid currentColor}
+.q-high{color:var(--ok)}.q-medium{color:var(--warn)}.q-doubtful{color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);margin-top:16px}
+.story{font-size:17px;margin:0 0 16px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;font-weight:500}
+.buoy{display:inline-block;font-size:14px;background:var(--zone);border-radius:6px;padding:1px 8px;margin:0 4px 4px 0}
+.box{background:var(--zone);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.box h4{margin:0 0 4px;font:600 15px Inter}
+.box.odn{background:var(--red);color:#fff}
+.box ul{margin:4px 0 0;padding-left:18px}
+.dls{display:flex;flex-wrap:wrap;gap:8px}
+.dls small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.prim small{color:#ffe1e2}
+.chart{width:100%;display:block}
+.chart text{fill:var(--mute);font-size:12px}
+.chart .ax{stroke:var(--line)}
+.chart .z{stroke:var(--mute);stroke-dasharray:3 3}
+.chart .ln{fill:none;stroke-width:1.8}
+.ctitle{font-size:14px;color:var(--mute);margin:0 0 2px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right}
+
+/* com band */
+#com{background:var(--red);color:#fff}
+#com .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center}
+#com p{font-size:18px;margin:0}
+#com svg{width:100%;max-width:340px}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px;counter-reset:s;padding:0;list-style:none;margin:20px 0}
+.steps li{border-top:1px solid var(--line);padding:14px 0}
+.steps b{display:block;font-family:"Inter Tight";font-size:18px;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.files a{font-weight:600}
+footer{background:var(--sea);color:#a9c3ce;font-size:14px}
+footer a{color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:860px){.hero,.fgrid,#com .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header id="top" class="band">
+ <div class="wrap">
+  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#com">Centre of mass</a><a href="#method">Method</a><a href="#data">Data</a></nav>
+  <div class="hero">
+   <div>
+    <h1>Eight ice floes where buoys turned together as one rigid body</h1>
+    <p class="lead">Pairs and triplets of drifting buoys whose separation stayed constant to GPS accuracy for days to weeks. On these floes the turning of the buoy baseline is the rotation of the floe itself.</p>
+    <div class="figs" id="figs"><div><b>8</b><span>floes (3 with three buoys)</span></div><div><b>…</b><span>loading</span></div></div>
+   </div>
+   <div>
+    <svg id="map" viewBox="-1350 -950 2850 2650" role="img" aria-label="Polar stereographic map of floe drift tracks"></svg>
+    <p class="mapnote">North polar stereographic (EPSG:3413). Red lines are each floe's centre track during its rigid period; select a number to jump to the floe.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="floes" class="band">
+ <div class="wrap">
+  <h2>The floes</h2>
+  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys.</p>
+  <div class="jump" id="jump"></div>
+  <div id="list"><p>Loading floe data…</p></div>
+ </div>
+</section>
+
+<section id="com" class="band">
+ <div class="wrap">
+  <svg viewBox="0 0 340 200" aria-hidden="true">
+   <path d="M40 120 L90 40 L210 25 L300 80 L285 160 L170 185 L70 170 Z" fill="#f3f8fa" stroke="#fff" stroke-width="2"/>
+   <circle cx="110" cy="70" r="9" fill="#0b2e3f"/><circle cx="250" cy="95" r="9" fill="#0b2e3f"/><circle cx="150" cy="155" r="9" fill="#0b2e3f"/>
+   <circle cx="170" cy="107" r="7" fill="none" stroke="#d7262e" stroke-width="3"/>
+   <text x="182" y="112" font-size="14" fill="#d7262e" font-family="Inter">buoy centroid</text>
+   <circle cx="185" cy="100" r="16" fill="none" stroke="#0b2e3f" stroke-width="2" stroke-dasharray="4 4"/>
+   <text x="200" y="140" font-size="14" fill="#0b2e3f" font-family="Inter">true centre of mass?</text>
+  </svg>
+  <div>
+   <h2>Centre of mass: a better estimate is coming</h2>
+   <p>For now the floe "centre" in every file is simply the midpoint of the two buoys, or the centroid of the three. Rotation angles do not depend on this choice, but positions and velocities of the floe centre do. We will later try to come up with a better estimate of each floe's centre of mass, for example from the floe outline in satellite images.</p>
+  </div>
+ </div>
+</section>
+
+<section id="method" class="band">
+ <div class="wrap">
+  <h2>How the sets were found</h2>
+  <p class="story" style="max-width:70ch">Every buoy track that overlaps in time was compared with every other one. Two buoys on the same rigid floe keep their separation constant to GPS noise (a few metres), even kilometres apart. Buoys on neighbouring floes, or in compact pack, drift apart by tens of metres or more.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="cols">
+   <div>
+    <h3>Thresholds</h3>
+    <div class="scroll"><table><thead><tr><th>Setting</th><th class="n">Value</th></tr></thead><tbody id="params"></tbody></table></div>
+   </div>
+   <div>
+    <h3>Excluded on purpose</h3>
+    <ul>
+     <li><b>Landfast ice</b>: Antarctic (Casey, Davis) and Grønfjorden buoys hardly move, so rotation is zero.</li>
+     <li><b>Ship transport</b>: 2022_CAGE buoys sat a few metres apart on deck at about 3 m/s.</li>
+     <li><b>Grounded / floating icebergs and a drone test</b> (2022_CIRFA_UIT 206800, 206804, 206801).</li>
+     <li><b>Coherent pack</b>: buoys 5–15 km apart that moved together for a day or two, such as several KVS-10/12/19/25 triplets on 10–12 May 2024. All of them stay in the full segment lists below.</li>
+     <li><b>SIMB3 844370</b>: its nearest buoy is about 160 km away.</li>
+    </ul>
+    <h3 style="margin-top:18px">Frames and units</h3>
+    <ul>
+     <li>Positions projected to EPSG:3413, interpolated to whole hours, never across gaps longer than 3 native steps. Buoys reporting every 4 h (SIMB3) keep only hours within 30 min of a real fix.</li>
+     <li>Separations corrected for the EPSG:3413 map scale; they agree with geodesic distances to about 0.5 %.</li>
+     <li>Rotation rate in °/h; for a rigid floe the vorticity is twice the rotation rate.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="data" class="band" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>Data files</h2>
+  <div class="cols">
+   <div>
+    <p>Each floe above has its own two files. The whole catalogue is here:</p>
+    <div class="dls" id="catdl"></div>
+    <h3 style="margin-top:22px">Columns in the rotation files</h3>
+    <div class="scroll"><table><tbody>
+     <tr><td><code>floe</code>, <code>segment_id</code></td><td>Floe (F1–F8) and segment; <code>P_</code> = pair, <code>T_</code> = triplet, ending in the start time</td></tr>
+     <tr><td><code>time</code></td><td>UTC, hourly</td></tr>
+     <tr><td><code>rotation_deg_ccw</code></td><td>Rotation since segment start, anticlockwise +, unwrapped</td></tr>
+     <tr><td><code>rotation_rate_deg_h</code></td><td>Centred difference over neighbouring valid points</td></tr>
+     <tr><td><code>sep_m</code></td><td>Pair separation (true metres)</td></tr>
+     <tr><td><code>fit_rms_m</code></td><td>Triplet rigid-fit residual; for pairs, separation minus its median</td></tr>
+     <tr><td><code>x/y_centre_3413_m</code>, <code>lat/lon_centre</code></td><td>Buoy midpoint or centroid (see centre of mass)</td></tr>
+     <tr><td><code>baseline_azimuth_true_deg</code></td><td>Pairs only: geodesic azimuth A→B from true north</td></tr>
+    </tbody></table></div>
+   </div>
+   <div>
+    <h3>Sources</h3>
+    <ul>
+     <li>OpenMetBuoy archive (<code>Moa_Inertial/processed_OMB</code>, 21 campaigns, 242 buoys).</li>
+     <li>OMB fleet page <a href="https://sisterpeanut.github.io/omb-fleet/">sisterpeanut.github.io/omb-fleet</a>: 13 OMBs and SIMB3 841360 / 844370, snapshot of 14 Dec 2026.</li>
+     <li>Map land mask: AMSR2 6.25 km grid.</li>
+    </ul>
+    <h3 style="margin-top:18px">Rebuild</h3>
+    <p>In <code>Moa_Inertial/floe_rotation/</code> with the OMB conda environment:</p>
+    <pre style="background:var(--bg);padding:12px;border-radius:8px;overflow-x:auto"><code>python build_rotation_set.py
+python web/build_web_data.py</code></pre>
+    <p id="gen" style="font-size:14px;color:var(--mute)"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Floe rotation sets · built from OpenMetBuoy and SIMB3 drift tracks · rotation is anticlockwise-positive, hourly, UTC.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtD = s => { const d = new Date(s.replace(" ", "T") + "Z"); return d.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}); };
+const km = m => m >= 1000 ? (m/1000).toFixed(2) + " km" : Math.round(m) + " m";
+const short = b => b.replace("RockBLOCK_", "").replace("Chalmers_", "").replace(/^20\d\d_\d\d_(KVS|ODN|KPH)_/, "");
+const COLS = ["var(--redt)", "#2f7fa3", "#7a5cc4", "#1f9e7a"];
+let dl = null, SITE = null;
+
+function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3200); }
+
+async function getText(name){ const r = await fetch("data/" + name); if (!r.ok) throw new Error(r.status); return r.text(); }
+async function save(name){
+  if (!window.claude) { const a = document.createElement("a"); a.href = "data/" + name; a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }  // normal website (GitHub Pages)
+  try {
+    const text = await getText(name);
+    if (dl) { await dl.save({filename: name, data: text}); toast("Saved " + name); return; }
+    await navigator.clipboard.writeText(text); toast("Downloads are not available here, so " + name + " was copied to the clipboard");
+  } catch (e) { toast("Could not save " + name + ": open the link instead"); }
+}
+async function copy(name){
+  try { await navigator.clipboard.writeText(await getText(name)); toast("Copied " + name); }
+  catch (e) { toast("Copy was refused by the browser"); }
+}
+function fileBtns(files, primFirst){
+  return files.map((f, i) => `<button class="${primFirst && i === 0 ? "prim" : ""}" data-save="${esc(f.name)}">Download ${esc(f.name)}<small>${esc(f.what)}${f.rows ? " · " + f.rows.toLocaleString("en") + " rows" : ""}</small></button>`).join("")
+    + `<a class="btn" href="data/${esc(files[0].name)}" target="_blank" rel="noopener">Open ${esc(files[0].name)}</a>`;
+}
+
+function drawMap(land){
+  const svg = $("map"); const P = pts => pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + (-p[1])).join("");
+  let h = land.land.map(p => `<path class="land" d="${P(p)}Z"/>`).join("");
+  h += land.grid.map(g => `<path class="grid" d="${P(g.pts)}"/>`).join("");
+  h += `<text class="glab" x="-760" y="740">80°N</text>`;
+  h += [["Svalbard",1110,560],["Greenland",-260,1200],["Franz Josef Land",900,-230],["Canada Basin",-1300,-150],["North Pole",30,-30]].map(([t, x, y]) => `<text class="rlab" x="${x}" y="${y}">${t}</text>`).join("");
+  h += `<circle cx="0" cy="0" r="8" fill="#cfe0e7"/>`;
+  const off = {F1:[-150,60], F2:[60,-40], F3:[60,40], F4:[60,40], F5:[60,10], F6:[-150,60], F7:[-140,-30], F8:[50,-30]};
+  SITE.floes.forEach(f => {
+    if (f.track.length) h += `<path class="trk" d="${P(f.track)}"/>`;
+    const c = f.track[Math.floor(f.track.length / 2)] || [0,0]; const o = off[f.id] || [40,0];
+    h += `<g data-go="${f.id}" tabindex="0" role="link" aria-label="Go to floe ${f.id}"><circle class="dot" cx="${c[0]}" cy="${-c[1]}" r="20"/><text class="flab" x="${c[0] + o[0]}" y="${-c[1] + o[1]}">${f.id}</text></g>`;
+  });
+  svg.innerHTML = h;
+}
+
+function drawChart(svg){
+  const f = SITE.floes.find(x => x.id === svg.dataset.f); const mode = svg.dataset.m;
+  const segs = f.segs.filter(s => s.main);
+  const W = svg.clientWidth || 600, H = mode === "th" ? 230 : 120, L = 44, R = 12, T = 10, B = 26;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const ts = segs.flatMap(s => s.t), ys = segs.flatMap(s => mode === "th" ? s.th : s.q).filter(v => v != null);
+  if (!ts.length) { svg.innerHTML = ""; return; }
+  let t0 = Math.min(...ts), t1 = Math.max(...ts), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (mode === "th") { y0 = Math.min(y0, 0); y1 = Math.max(y1, 0); }
+  const pad = (y1 - y0) * 0.08 || 1; y0 -= pad; y1 += pad;
+  const X = t => L + (t - t0) / (t1 - t0 || 1) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  const step = Math.pow(10, Math.floor(Math.log10((y1 - y0) / 3))); const ys2 = [5,2,1].map(k => k * step).find(s => (y1 - y0) / s >= 3) || step;
+  let g = "";
+  for (let v = Math.ceil(y0 / ys2) * ys2; v <= y1; v += ys2) g += `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(1)}${mode === "th" ? "°" : ""}</text>`;
+  if (mode === "th") g += `<line class="z" x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  const days = (t1 - t0) / 86400, dstep = days > 40 ? 10 : days > 16 ? 5 : days > 6 ? 2 : 1, nx = Math.max(1, Math.round(W / 90));
+  const dd = Math.max(dstep, Math.ceil(days / nx));
+  for (let t = Math.ceil(t0 / 86400) * 86400; t <= t1; t += dd * 86400) g += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle">${new Date(t * 1000).toLocaleDateString("en-GB", {day:"numeric", month:"short", timeZone:"UTC"})}</text>`;
+  segs.forEach((s, i) => {
+    const v = mode === "th" ? s.th : s.q; let d = "", prev = null;
+    s.t.forEach((t, k) => { if (v[k] == null) return; d += (prev == null || t - prev > 6 * 3600 ? "M" : "L") + X(t).toFixed(1) + " " + Y(v[k]).toFixed(1); prev = t; });
+    g += `<path class="ln" stroke="${COLS[i % COLS.length]}" d="${d}"/>`;
+  });
+  svg.innerHTML = g;
+}
+
+function render(){
+  const F = SITE.floes;
+  const longest = F.reduce((a, f) => Math.max(a, ...f.segs.map(s => s.hours || 0)), 0);
+  const maxrot = F.reduce((a, f) => f.maxabs > a.v ? {v: f.maxabs, id: f.id} : a, {v: 0});
+  const nb = new Set(F.flatMap(f => f.buoys)).size;
+  $("figs").innerHTML = [
+    [F.length, `floes (${F.filter(f => f.n === 3).length} with three buoys)`],
+    [nb, "buoys on them, OMB and SIMB3"],
+    [Math.round(longest / 24) + "<i> d</i>", "longest rigid record (F6 triplet)"],
+    [Math.round(maxrot.v) + "<i>°</i>", `largest turn from start (${maxrot.id})`]
+  ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("");
+  $("jump").innerHTML = F.map(f => `<a href="#${f.id.toLowerCase()}">${f.id} · ${esc(f.group)}</a>`).join("");
+  $("list").innerHTML = F.map(f => {
+    const tri = f.segs.some(s => s.kind === "triplet");
+    const ql = {high:"Solid floe", medium:"Usable, see notes", doubtful:"Doubtful: maybe pack ice"}[f.quality];
+    const segRows = f.segs.map(s => `<tr><td>${s.kind === "triplet" ? "Triplet" : "Pair"}${s.main ? " (charted)" : ""}</td><td>${s.buoys.map(short).map(esc).join(" + ")}</td><td>${esc(fmtD(s.start))} → ${esc(fmtD(s.end))}</td><td class="n">${Math.round(s.hours / 24 * 10) / 10} d</td><td>${esc(s.size)} <span style="color:var(--mute)">${esc(s.spread)}</span></td><td class="n">${s.maxabs}°</td></tr>`).join("");
+    const legend = f.segs.filter(s => s.main).map((s, i) => `<span style="color:${COLS[i % COLS.length]};font-weight:600">━ ${esc(fmtD(s.start))}</span>`).join(" &nbsp; ");
+    return `<article class="floe" id="${f.id.toLowerCase()}">
+      <div class="fhead"><span class="fid">${f.id}</span><h3>${esc(f.region)}</h3><span class="tag q-${f.quality}">${ql}</span></div>
+      <div class="fgrid">
+       <div>
+        <p class="story">${esc(f.story)}</p>
+        <dl>
+         <dt>Campaign</dt><dd>${esc(f.campaign)} · ${esc(f.group)}</dd>
+         <dt>Buoys</dt><dd>${f.buoys.map(b => `<span class="buoy">${esc(b)}</span>`).join("")}</dd>
+         <dt>Rigid period</dt><dd>${esc(fmtD(f.start))} → ${esc(fmtD(f.end))} (${f.days} d)</dd>
+         <dt>Baseline</dt><dd>${f.base_min === f.base_max ? km(f.base_min) : km(f.base_min) + " – " + km(f.base_max)}</dd>
+         <dt>Largest turn</dt><dd>${f.maxabs}° from segment start</dd>
+         <dt>Angle noise</dt><dd>about ${f.noise < 0.1 ? "<0.1" : f.noise.toFixed(1)}°</dd>
+         <dt>Position</dt><dd>${f.lat.toFixed(1)}°N, ${Math.abs(f.lon).toFixed(1)}°${f.lon < 0 ? "W" : "E"}</dd>
+        </dl>
+        <div class="box ${f.odn ? "odn" : ""}"><h4>${f.odn ? "Ice thickness and GoPro data available" : "Ice thickness and imagery: to request"}</h4>${esc(f.extra)}</div>
+        ${f.caveats.length ? `<div class="box"><h4>Keep in mind</h4><ul>${f.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+       </div>
+       <div>
+        <p class="ctitle">Rotation since segment start (°, anticlockwise +) · ${tri ? "triplet rigid-body fit" : "pair baseline"} &nbsp; ${legend}</p>
+        <svg class="chart" data-f="${f.id}" data-m="th" role="img" aria-label="Rotation of floe ${f.id} over time"></svg>
+        <p class="ctitle" style="margin-top:10px">${tri ? "Rigid-fit residual (m): small means the triangle kept its shape" : "Buoy separation (m): flat means the floe stayed rigid"}</p>
+        <svg class="chart" data-f="${f.id}" data-m="q" role="img" aria-label="Rigidity check for floe ${f.id}"></svg>
+        <div class="scroll"><table class="stack"><thead><tr><th>Segment</th><th>Buoys</th><th>Period</th><th class="n">Length</th><th>Size · spread</th><th class="n">Max turn</th></tr></thead><tbody>${segRows}</tbody></table></div>
+        <h4 style="margin:18px 0 8px;font:600 15px Inter">Data for ${f.id}</h4>
+        <div class="dls">${fileBtns(f.files, true)}</div>
+       </div>
+      </div>
+    </article>`;
+  }).join("");
+  const P = SITE.params;
+  $("params").innerHTML = [
+    ["Separation stays within (of its segment median)", `± ${P.tol} m`], ["Separation std within a segment", `≤ ${P.std} m`],
+    ["12-h range of smoothed separation (else a break)", `≤ ${P.steady} m`], ["Shortest rigid segment", `${P.minseg} h`],
+    ["Merge segments split by at most", `${P.merge} h`], ["Pair segment length that defines a floe", `${P.minfloe} h`],
+    ["Separation range", `${P.minsep} m – ${P.maxsep / 1000} km`], ["Each buoy drifts at least", `${P.path} km`],
+    ["Median speed below (ship filter)", `${P.speed} m/s`]
+  ].map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join("");
+  $("steps").innerHTML = [
+    ["Hourly tracks", `All ${SITE.counts.buoys} northern-hemisphere buoys, archive plus fleet page, on one hourly grid in EPSG:3413.`],
+    ["Rigid segments", "For every pair, find stretches where the separation stays constant to GPS noise for at least a day."],
+    ["Filter", "Drop landfast ice, ship transport, stuck GPS and buoys closer than 20 m (same deck)."],
+    ["Triplets", "Three buoys whose three pair segments overlap; fit a rigid rotation (Kabsch) to the triangle."],
+    ["Floes", `Buoys linked by pair segments of at least ${SITE.params.minfloe} h become a floe: ${SITE.floes.length} in all.`]
+  ].map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("");
+  $("catdl").innerHTML = fileBtns([
+    {name: "floes.csv", what: "one row per floe"}, {name: "all_floes_rotation.csv", what: "hourly rotation, all floes"},
+    {name: "pair_segments.csv", what: `all ${SITE.counts.pairs} rigid pair segments`}, {name: "triplet_segments.csv", what: `all ${SITE.counts.triplets} triplet segments`}
+  ], true);
+  $("gen").textContent = "Data built " + SITE.generated + ".";
+  const ro = new ResizeObserver(es => es.forEach(e => drawChart(e.target)));
+  document.querySelectorAll(".chart").forEach(s => ro.observe(s));
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-save]"); if (s) { save(s.dataset.save); return; }
+  const g = e.target.closest("[data-go]"); if (g) document.getElementById(g.dataset.go.toLowerCase())?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+document.addEventListener("keydown", e => { const g = e.target.closest?.("[data-go]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", {bubbles: true})); } });
+
+(async () => {
+  try {
+    SITE = await (await fetch("data/site.json")).json();
+    render();
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    drawMap(await (await fetch("data/land.json")).json());
+  } catch (e) { $("list").textContent = "Could not load the floe data (" + e.message + ")."; }
+  try { dl = await window.claude?.use?.("downloads") ?? null; } catch (e) { dl = null; }
+})();
+}
+</script>
+</body>
+</html>
