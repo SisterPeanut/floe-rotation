@@ -43,7 +43,6 @@ nav a:hover{color:#fff}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2b5468}
 .figs div{padding:14px 12px 14px 0;border-bottom:1px solid #2b5468}
 .figs b{display:block;font:700 clamp(30px,4vw,42px)/1 "Inter Tight";color:#fff}
-.figs b i{font-style:normal;color:#ff8a8f}
 .figs span{font-size:14px;color:#a9c3ce}
 #map{width:100%;height:auto;display:block;background:var(--sea2);border-radius:10px}
 #map .land{fill:var(--land);stroke:#7f9aa6;stroke-width:.6;vector-effect:non-scaling-stroke}
@@ -71,7 +70,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500}
 .buoy{display:inline-block;font-size:14px;background:var(--zone);border-radius:6px;padding:1px 8px;margin:0 4px 4px 0}
 .box{background:var(--zone);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:15px}
 .box h4{margin:0 0 4px;font:600 15px Inter}
-.box.odn{background:var(--red);color:#fff}
+.box.odn{background:none;border:1.5px solid var(--redt)}
 .box ul{margin:4px 0 0;padding-left:18px}
 .dls{display:flex;flex-wrap:wrap;gap:8px}
 .dls small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
@@ -88,10 +87,6 @@ th{font-weight:600;color:var(--mute)}
 td.n,th.n{text-align:right}
 
 /* com band */
-#com{background:var(--red);color:#fff}
-#com .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center}
-#com p{font-size:18px;margin:0}
-#com svg{width:100%;max-width:340px}
 
 /* method */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px;counter-reset:s;padding:0;list-style:none;margin:20px 0}
@@ -104,7 +99,7 @@ footer a{color:#fff}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
-@media(max-width:860px){.hero,.fgrid,#com .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero,.fgrid,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -112,16 +107,16 @@ footer a{color:#fff}
 <body>
 <header id="top" class="band">
  <div class="wrap">
-  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#com">Centre of mass</a><a href="#method">Method</a><a href="#data">Data</a></nav>
+  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#com">Floe centre</a><a href="#method">Method</a><a href="#data">Data</a></nav>
   <div class="hero">
    <div>
-    <h1>Eight ice floes where buoys turned together as one rigid body</h1>
-    <p class="lead">Pairs and triplets of drifting buoys whose separation stayed constant to GPS accuracy for days to weeks. On these floes the turning of the buoy baseline is the rotation of the floe itself.</p>
-    <div class="figs" id="figs"><div><b>8</b><span>floes (3 with three buoys)</span></div><div><b>…</b><span>loading</span></div></div>
+    <h1>Rotation of sea-ice floes from buoys on the same floe</h1>
+    <p class="lead">Floes where two or three drifting buoys kept a constant separation, to within GPS noise, for days to weeks. On these floes the turning of the line between the buoys is the rotation of the floe.</p>
+    <div class="figs" id="figs"></div>
    </div>
    <div>
     <svg id="map" viewBox="-1350 -950 2850 2650" role="img" aria-label="Polar stereographic map of floe drift tracks"></svg>
-    <p class="mapnote">North polar stereographic (EPSG:3413). Red lines are each floe's centre track during its rigid period; select a number to jump to the floe.</p>
+    <p class="mapnote">North polar stereographic (EPSG:3413). Lines show each floe's centre track during its rigid period.</p>
    </div>
   </div>
  </div>
@@ -130,26 +125,16 @@ footer a{color:#fff}
 <section id="floes" class="band">
  <div class="wrap">
   <h2>The floes</h2>
-  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys.</p>
+  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys. F5–F7 were deployed during the Canada–Sweden Arctic Ocean 2026 expedition on Oden.</p>
   <div class="jump" id="jump"></div>
   <div id="list"><p>Loading floe data…</p></div>
  </div>
 </section>
 
-<section id="com" class="band">
+<section id="com" class="band" style="background:var(--zone)">
  <div class="wrap">
-  <svg viewBox="0 0 340 200" aria-hidden="true">
-   <path d="M40 120 L90 40 L210 25 L300 80 L285 160 L170 185 L70 170 Z" fill="#f3f8fa" stroke="#fff" stroke-width="2"/>
-   <circle cx="110" cy="70" r="9" fill="#0b2e3f"/><circle cx="250" cy="95" r="9" fill="#0b2e3f"/><circle cx="150" cy="155" r="9" fill="#0b2e3f"/>
-   <circle cx="170" cy="107" r="7" fill="none" stroke="#d7262e" stroke-width="3"/>
-   <text x="182" y="112" font-size="14" fill="#d7262e" font-family="Inter">buoy centroid</text>
-   <circle cx="185" cy="100" r="16" fill="none" stroke="#0b2e3f" stroke-width="2" stroke-dasharray="4 4"/>
-   <text x="200" y="140" font-size="14" fill="#0b2e3f" font-family="Inter">true centre of mass?</text>
-  </svg>
-  <div>
-   <h2>Centre of mass: a better estimate is coming</h2>
-   <p>For now the floe "centre" in every file is simply the midpoint of the two buoys, or the centroid of the three. Rotation angles do not depend on this choice, but positions and velocities of the floe centre do. We will later try to come up with a better estimate of each floe's centre of mass, for example from the floe outline in satellite images.</p>
-  </div>
+  <h2>Floe centre</h2>
+  <p class="story" style="max-width:70ch;margin:0">The floe centre in the files is the midpoint of the two buoys, or the centroid of the three. Rotation angles do not depend on this choice, but the position and velocity of the centre do. We will later try to come up with a better estimate of each floe's centre of mass, for example from floe outlines in satellite images.</p>
  </div>
 </section>
 
@@ -169,7 +154,7 @@ footer a{color:#fff}
      <li><b>Landfast ice</b>: Antarctic (Casey, Davis) and Grønfjorden buoys hardly move, so rotation is zero.</li>
      <li><b>Ship transport</b>: 2022_CAGE buoys sat a few metres apart on deck at about 3 m/s.</li>
      <li><b>Grounded / floating icebergs and a drone test</b> (2022_CIRFA_UIT 206800, 206804, 206801).</li>
-     <li><b>Coherent pack</b>: buoys 5–15 km apart that moved together for a day or two, such as several KVS-10/12/19/25 triplets on 10–12 May 2024. All of them stay in the full segment lists below.</li>
+     <li><b>Coherent pack</b>: buoys 5–15 km apart that moved together for a day or two (several KVS-10/12/19/25 triplets, 10–12 May 2024), and pairs more than 10 km apart (SvalMIZ-26 buoys 16 and 17, 13 km apart for 5 days). They remain in the full segment lists below.</li>
      <li><b>SIMB3 844370</b>: its nearest buoy is about 160 km away.</li>
     </ul>
     <h3 style="margin-top:18px">Frames and units</h3>
@@ -192,7 +177,7 @@ footer a{color:#fff}
     <div class="dls" id="catdl"></div>
     <h3 style="margin-top:22px">Columns in the rotation files</h3>
     <div class="scroll"><table><tbody>
-     <tr><td><code>floe</code>, <code>segment_id</code></td><td>Floe (F1–F8) and segment; <code>P_</code> = pair, <code>T_</code> = triplet, ending in the start time</td></tr>
+     <tr><td><code>floe</code>, <code>segment_id</code></td><td>Floe (F1–F7) and segment; <code>P_</code> = pair, <code>T_</code> = triplet, ending in the start time</td></tr>
      <tr><td><code>time</code></td><td>UTC, hourly</td></tr>
      <tr><td><code>rotation_deg_ccw</code></td><td>Rotation since segment start, anticlockwise +, unwrapped</td></tr>
      <tr><td><code>rotation_rate_deg_h</code></td><td>Centred difference over neighbouring valid points</td></tr>
@@ -259,7 +244,7 @@ function drawMap(land){
   h += `<text class="glab" x="-760" y="740">80°N</text>`;
   h += [["Svalbard",1110,560],["Greenland",-260,1200],["Franz Josef Land",900,-230],["Canada Basin",-1300,-150],["North Pole",30,-30]].map(([t, x, y]) => `<text class="rlab" x="${x}" y="${y}">${t}</text>`).join("");
   h += `<circle cx="0" cy="0" r="8" fill="#cfe0e7"/>`;
-  const off = {F1:[-150,60], F2:[60,-40], F3:[60,40], F4:[60,40], F5:[60,10], F6:[-150,60], F7:[-140,-30], F8:[50,-30]};
+  const off = {F1:[-150,60], F2:[60,-40], F3:[60,40], F4:[60,40], F5:[-150,60], F6:[-140,-30], F7:[50,-30]};
   SITE.floes.forEach(f => {
     if (f.track.length) h += `<path class="trk" d="${P(f.track)}"/>`;
     const c = f.track[Math.floor(f.track.length / 2)] || [0,0]; const o = off[f.id] || [40,0];
@@ -300,15 +285,15 @@ function render(){
   const maxrot = F.reduce((a, f) => f.maxabs > a.v ? {v: f.maxabs, id: f.id} : a, {v: 0});
   const nb = new Set(F.flatMap(f => f.buoys)).size;
   $("figs").innerHTML = [
-    [F.length, `floes (${F.filter(f => f.n === 3).length} with three buoys)`],
-    [nb, "buoys on them, OMB and SIMB3"],
-    [Math.round(longest / 24) + "<i> d</i>", "longest rigid record (F6 triplet)"],
-    [Math.round(maxrot.v) + "<i>°</i>", `largest turn from start (${maxrot.id})`]
+    [F.length, `floes, ${F.filter(f => f.n === 3).length} with three buoys`],
+    [nb, "buoys (OMB and SIMB3)"],
+    [Math.round(longest / 24) + " d", "longest rigid record"],
+    [Math.round(maxrot.v) + "°", `largest rotation (${maxrot.id})`]
   ].map(([b, s]) => `<div><b>${b}</b><span>${esc(s)}</span></div>`).join("");
   $("jump").innerHTML = F.map(f => `<a href="#${f.id.toLowerCase()}">${f.id} · ${esc(f.group)}</a>`).join("");
   $("list").innerHTML = F.map(f => {
     const tri = f.segs.some(s => s.kind === "triplet");
-    const ql = {high:"Solid floe", medium:"Usable, see notes", doubtful:"Doubtful: maybe pack ice"}[f.quality];
+    const ql = {high:"High quality", medium:"Usable, see notes"}[f.quality] || f.quality;
     const segRows = f.segs.map(s => `<tr><td>${s.kind === "triplet" ? "Triplet" : "Pair"}${s.main ? " (charted)" : ""}</td><td>${s.buoys.map(short).map(esc).join(" + ")}</td><td>${esc(fmtD(s.start))} → ${esc(fmtD(s.end))}</td><td class="n">${Math.round(s.hours / 24 * 10) / 10} d</td><td>${esc(s.size)} <span style="color:var(--mute)">${esc(s.spread)}</span></td><td class="n">${s.maxabs}°</td></tr>`).join("");
     const legend = f.segs.filter(s => s.main).map((s, i) => `<span style="color:${COLS[i % COLS.length]};font-weight:600">━ ${esc(fmtD(s.start))}</span>`).join(" &nbsp; ");
     return `<article class="floe" id="${f.id.toLowerCase()}">
@@ -325,7 +310,7 @@ function render(){
          <dt>Angle noise</dt><dd>about ${f.noise < 0.1 ? "<0.1" : f.noise.toFixed(1)}°</dd>
          <dt>Position</dt><dd>${f.lat.toFixed(1)}°N, ${Math.abs(f.lon).toFixed(1)}°${f.lon < 0 ? "W" : "E"}</dd>
         </dl>
-        <div class="box ${f.odn ? "odn" : ""}"><h4>${f.odn ? "Ice thickness and GoPro data available" : "Ice thickness and imagery: to request"}</h4>${esc(f.extra)}</div>
+        <div class="box ${f.exp ? "odn" : ""}"><h4>${f.exp ? "Thickness and GoPro data" : "Thickness and imagery"}</h4>${esc(f.extra)}</div>
         ${f.caveats.length ? `<div class="box"><h4>Keep in mind</h4><ul>${f.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
        </div>
        <div>
@@ -346,14 +331,14 @@ function render(){
     ["12-h range of smoothed separation (else a break)", `≤ ${P.steady} m`], ["Shortest rigid segment", `${P.minseg} h`],
     ["Merge segments split by at most", `${P.merge} h`], ["Pair segment length that defines a floe", `${P.minfloe} h`],
     ["Separation range", `${P.minsep} m – ${P.maxsep / 1000} km`], ["Each buoy drifts at least", `${P.path} km`],
-    ["Median speed below (ship filter)", `${P.speed} m/s`]
+    ["Median speed below (ship filter)", `${P.speed} m/s`], ["Widest pair counted as one floe", `${P.maxfloe / 1000} km`]
   ].map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join("");
   $("steps").innerHTML = [
     ["Hourly tracks", `All ${SITE.counts.buoys} northern-hemisphere buoys, archive plus fleet page, on one hourly grid in EPSG:3413.`],
     ["Rigid segments", "For every pair, find stretches where the separation stays constant to GPS noise for at least a day."],
     ["Filter", "Drop landfast ice, ship transport, stuck GPS and buoys closer than 20 m (same deck)."],
     ["Triplets", "Three buoys whose three pair segments overlap; fit a rigid rotation (Kabsch) to the triangle."],
-    ["Floes", `Buoys linked by pair segments of at least ${SITE.params.minfloe} h become a floe: ${SITE.floes.length} in all.`]
+    ["Floes", `Buoys linked by pair segments of at least ${SITE.params.minfloe} h and at most ${SITE.params.maxfloe / 1000} km apart form a floe: ${SITE.floes.length} in all.`]
   ].map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("");
   $("catdl").innerHTML = fileBtns([
     {name: "floes.csv", what: "one row per floe"}, {name: "all_floes_rotation.csv", what: "hourly rotation, all floes"},

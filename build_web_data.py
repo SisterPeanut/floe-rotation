@@ -21,52 +21,45 @@ MASK = "/nobackup/proj/disk/snic2021-23-400/personal/moa/Moa_Inertial/Data/inter
 to3413 = Transformer.from_crs("EPSG:4326", "EPSG:3413", always_xy=True)
 
 # hand-written context per floe (what the catalogue numbers cannot say)
-ODN_NOTE = ("Oden ArctSum-26 expedition floe: ice thickness and GoPro imagery exist for this floe "
-            "and will be linked here.")
-ASK_NOTE = ("No thickness or imagery in hand yet: we will reach out to the deploying group for ice "
-            "thickness, floe size and photos.")
+EXP = "Canada–Sweden Arctic Ocean 2026 expedition (icebreaker Oden)"
+EXP_NOTE = ("Deployed during the Canada–Sweden Arctic Ocean 2026 expedition. Ice thickness measurements and "
+            "GoPro footage were collected on this floe; links will be added here.")
+ASK_NOTE = "No thickness or imagery yet. We will ask the deploying group for ice thickness, floe size and photos."
 INFO = {
-    "F1": dict(region="Fram Strait / East Greenland", group="CIRFA (UiT)", quality="high",
-               story="Three buoys deployed within hours on 26 Apr 2022, a 2.2 / 2.3 / 4.5 km triangle that "
-                     "stayed rigid for 15 days.",
-               caveats=["After 11 May, 206759 and 206810 stay together for 2 more days and turn 34° while 206770 "
-                        "no longer matches: probably a piece that broke off and rotated by itself. Treat that "
-                        "tail as uncertain."],
-               extra=ASK_NOTE, odn=False),
-    "F2": dict(region="Fram Strait / East Greenland", group="CIRFA (UiT)", quality="high",
-               story="Deployed 2 May 2022, locked together from 9–10 May. All three were rigid until 15 May; "
-                     "206761 and 206812 stayed 6.26 km apart for 22 days. A very large floe with small rotation.",
-               caveats=["The first week after deployment is not rigid (the buoys were still settling)."],
-               extra=ASK_NOTE, odn=False),
+    "F1": dict(region="Fram Strait", group="CIRFA (UiT)", quality="high",
+               story="Three buoys deployed on 26 Apr 2022, 2.3–4.5 km apart. Rigid for 15 days.",
+               caveats=["After 11 May, 206759 and 206810 stay together for two more days and turn 34° while 206770 "
+                        "no longer follows them. Possibly a piece that broke off; treat that tail as uncertain."],
+               extra=ASK_NOTE, exp=False),
+    "F2": dict(region="Fram Strait", group="CIRFA (UiT)", quality="high",
+               story="Deployed 2 May 2022 and rigid from 9–10 May. All three buoys rigid until 15 May; 206761 and "
+                     "206812 stayed 6.26 km apart for 22 days. Large floe, small rotation.",
+               caveats=["The first week after deployment is not rigid."],
+               extra=ASK_NOTE, exp=False),
     "F3": dict(region="North of Svalbard", group="Chalmers", quality="high",
-               story="806 m apart, steady to ±2 m for 11 days, while the floe turned from −40° to +145°.",
-               caveats=[], extra=ASK_NOTE, odn=False),
-    "F4": dict(region="North of Svalbard (MIZ)", group="SvalMIZ-24", quality="medium",
-               story="Only 58 m apart. Rotation is clear but GPS noise gives about ±3.5° angle noise: smooth it "
-                     "before use.",
-               caveats=["Separation drops from 55 to 45 m on 23–24 Apr: probably a crack, so the segment ends there."],
-               extra=ASK_NOTE, odn=False),
-    "F5": dict(region="Arctic Ocean north of Svalbard (83°N)", group="SvalMIZ-26", quality="doubtful",
-               story="13.2 km apart, steady for 5 days. Probably consolidated pack moving as one sheet rather "
-                     "than a single floe.",
-               caveats=["Baseline > 10 km: kept for completeness, not a confirmed single floe."],
-               extra=ASK_NOTE, odn=False),
-    "F6": dict(region="Central Arctic (Oden ArctSum-26)", group="Oden ArctSum-26", quality="high",
-               story="Two web-fleet OMBs (294260, 808240) plus ODN_ArctSum_01: a 2.7 / 3.1 / 3.3 km triangle, "
-                     "rigid for 37 days (fit error about 2 m), turning −174° to +35°.",
+               story="806 m apart, steady to ±2 m for 11 days, while the floe turned between −40° and +145°.",
+               caveats=[],
+               extra="No thickness or imagery yet. We will ask Leif at Chalmers for data on this floe.", exp=False),
+    "F4": dict(region="North of Svalbard", group="SvalMIZ-24", quality="medium",
+               story="Only 58 m apart, so GPS noise gives about ±3.5° angle noise. Smooth before use.",
+               caveats=["Separation drops from 55 to 45 m on 23–24 Apr, probably a crack; the segment ends there."],
+               extra=ASK_NOTE, exp=False),
+    "F5": dict(region="Central Arctic", group=EXP, quality="high",
+               story="OMB 294260, OMB 808240 and ODN_ArctSum_01, 2.7–3.3 km apart. Rigid for 37 days (fit error "
+                     "about 2 m); rotation between −174° and +35°.",
                caveats=["294260 stops on 7 Oct; 808240 and ODN_01 stay together until 29 Oct."],
-               extra=ODN_NOTE, odn=True),
-    "F7": dict(region="Central Arctic (Oden ArctSum-26)", group="Oden ArctSum-26", quality="high",
+               extra=EXP_NOTE, exp=True),
+    "F6": dict(region="Central Arctic", group=EXP, quality="high",
                story="SIMB3 841360 and ODN_ArctSum_02, 526 m apart (±3–4 m) from 5 Sep to 12 Oct 2026.",
-               caveats=["The SIMB3 reports every 4 h, so its rotation has one point every 4 h.",
-                        "Short noisy break on 25–27 Sep: separation is the same before and after (525.7 / 525.9 m), "
+               caveats=["The SIMB3 reports every 4 h, so rotation has one point every 4 h.",
+                        "Short break on 25–27 Sep. Separation is the same before and after (525.7 / 525.9 m), "
                         "but rotation restarts from 0 in the second segment."],
-               extra=ODN_NOTE, odn=True),
-    "F8": dict(region="Central Arctic (Oden ArctSum-26)", group="Oden ArctSum-26", quality="medium",
+               extra=EXP_NOTE, exp=True),
+    "F7": dict(region="Central Arctic", group=EXP, quality="medium",
                story="OMB 298280 and ODN_ArctSum_03, 1873 m apart (±2 m) for 5 days.",
-               caveats=["OMB 469010 kept a constant distance to both for its only 3 hours of data: possibly a "
-                        "third buoy on this floe, too short to include."],
-               extra=ODN_NOTE, odn=True),
+               caveats=["OMB 469010 kept a constant distance to both during its only 3 hours of data, so it may "
+                        "have been on this floe too."],
+               extra=EXP_NOTE, exp=True),
 }
 
 
@@ -182,7 +175,7 @@ def main():
     site = dict(generated=pd.Timestamp.now().strftime("%Y-%m-%d"), floes=out,
                 params=dict(tol=B.TOL_ABS_M, std=B.MAX_SEP_STD_M, minseg=B.MIN_SEG_H, steady=B.STEADY_RANGE_M,
                             merge=B.MERGE_GAP_H, minfloe=B.MIN_FLOE_H, minsep=B.MIN_SEP_M, path=B.MIN_PATH_KM,
-                            speed=B.MAX_MED_SPEED, maxsep=B.MAX_SEP_M),
+                            speed=B.MAX_MED_SPEED, maxsep=B.MAX_SEP_M, maxfloe=B.MAX_FLOE_SEP_M),
                 counts=dict(pairs=len(pairs), triplets=len(trips), buoys=len(tracks)))
     json.dump(site, open(f"{DATA}/site.json", "w"), separators=(",", ":"))
     json.dump(land_and_grid(), open(f"{DATA}/land.json", "w"), separators=(",", ":"))
