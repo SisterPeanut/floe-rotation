@@ -45,20 +45,25 @@ INFO = {
                caveats=["Separation drops from 55 to 45 m on 23–24 Apr, probably a crack; the segment ends there."],
                extra=ASK_NOTE, exp=False),
     "F5": dict(region="Central Arctic", group=EXP, quality="high",
+               station="IS14 (31 Aug 2026): ODN_ArctSum_01 = IS14a (thermistor buoy), OMB 808240 = IS14b, "
+                       "OMB 294260 = IS14c",
                story="OMB 294260, OMB 808240 and ODN_ArctSum_01, 2.7–3.3 km apart. Rigid for 37 days (fit error "
                      "about 2 m); rotation between −174° and +35°.",
                caveats=["294260 stops on 7 Oct; 808240 and ODN_01 stay together until 29 Oct."],
                extra=EXP_NOTE, exp=True),
     "F6": dict(region="Central Arctic", group=EXP, quality="high",
+               station="IS17 (5 Sep 2026): SIMB3 841360 = IS17a, ODN_ArctSum_02 = IS17b (thermistor buoy)",
                story="SIMB3 841360 and ODN_ArctSum_02, 526 m apart (±3–4 m) from 5 Sep to 12 Oct 2026.",
                caveats=["The SIMB3 reports every 4 h, so rotation has one point every 4 h.",
                         "Short break on 25–27 Sep. Separation is the same before and after (525.7 / 525.9 m), "
                         "but rotation restarts from 0 in the second segment."],
                extra=EXP_NOTE, exp=True),
     "F7": dict(region="Central Arctic", group=EXP, quality="medium",
+               station="IS18 (6 Sep 2026): ODN_ArctSum_03 = IS18a (thermistor buoy), OMB 298280 = IS18b; "
+                       "OMB 469010 = IS18c",
                story="OMB 298280 and ODN_ArctSum_03, 1873 m apart (±2 m) for 5 days.",
-               caveats=["OMB 469010 kept a constant distance to both during its only 3 hours of data, so it may "
-                        "have been on this floe too."],
+               caveats=["OMB 469010 (IS18c, same ice station) kept a constant distance to both during its only "
+                        "3 hours of data, so it was probably on this floe too."],
                extra=EXP_NOTE, exp=True),
 }
 
@@ -118,7 +123,7 @@ def satellite(fl):
         d = d[d.floe == fl]
         if len(d):
             dep = d.deployed.iloc[0]
-            first = dict(deployed=str(dep)[:16], buoy=d.buoy.iloc[0], windows=[])
+            first = dict(deployed=str(dep)[:16], buoy=d.buoy.iloc[0], station=d.station.iloc[0], windows=[])
             for w in (5, 10):
                 x = d[d.days_after_deploy <= w]
                 first["windows"].append(dict(days=w, radar=int(x.image_sensor.str.startswith("s1").sum()),

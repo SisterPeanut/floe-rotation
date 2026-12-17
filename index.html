@@ -130,7 +130,7 @@ footer a{color:#fff}
 <section id="floes" class="band">
  <div class="wrap">
   <h2>The floes</h2>
-  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys. F5–F7 were deployed during the Canada–Sweden Arctic Ocean 2026 expedition on Oden.</p>
+  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys. F5–F7 were deployed during the Canada–Sweden Arctic Ocean 2026 expedition on Oden, at ice stations IS14, IS17 and IS18.</p>
   <div class="jump" id="jump"></div>
   <div id="list"><p>Loading floe data…</p></div>
  </div>
@@ -303,7 +303,7 @@ function render(){
     let first = "";
     if (f.sat.first) {
       const w = f.sat.first.windows.map(x => `first ${x.days} days: ${x.radar} radar${x.s2 ? `, ${x.s2} Sentinel-2` : ""}, ${x.modis} MODIS${x.clear ? ` (${x.clear} clear)` : " (none clear)"}`).join("; ");
-      first = `<p style="margin:8px 0 0"><b>After deployment</b> (${esc(short(f.sat.first.buoy))}, ${esc(fmtD(f.sat.first.deployed))}): ${esc(w)}. Radar on day ${f.sat.first.radar_days.map(d => d.toFixed(1)).join(", ")}.</p>`;
+      first = `<p style="margin:8px 0 0"><b>After deployment</b> (ice station ${esc(f.sat.first.station)}, ${esc(fmtD(f.sat.first.deployed))} ${esc(f.sat.first.deployed.slice(11))} UTC): ${esc(w)}. Radar on day ${f.sat.first.radar_days.map(d => d.toFixed(1)).join(", ")}.</p>`;
     }
     return `<div class="box"><h4>Satellite images</h4>Images taken over the floe during the rigid period. Clear means under 30 % cloud.
       <table class="sat">${rows}</table>${first}
@@ -321,6 +321,7 @@ function render(){
         <p class="story">${esc(f.story)}</p>
         <dl>
          <dt>Campaign</dt><dd>${esc(f.campaign)} · ${esc(f.group)}</dd>
+         ${f.station ? `<dt>Ice station</dt><dd>${esc(f.station)}</dd>` : ""}
          <dt>Buoys</dt><dd>${f.buoys.map(b => `<span class="buoy">${esc(b)}</span>`).join("")}</dd>
          <dt>Rigid period</dt><dd>${esc(fmtD(f.start))} → ${esc(fmtD(f.end))} (${f.days} d)</dd>
          <dt>Baseline</dt><dd>${f.base_min === f.base_max ? km(f.base_min) : km(f.base_min) + " – " + km(f.base_max)}</dd>
