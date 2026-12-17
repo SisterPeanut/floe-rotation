@@ -160,6 +160,44 @@ def satellite(fl):
                                                what="satellite images over the floe, with download links"))
 
 
+PROC = "/nobackup/proj/disk/snic2021-23-400/personal/moa/Moa_Inertial/processed_OMB"
+
+
+def waves(fl, campaign, buoys, t0, t1):
+    """Cut each buoy's <buoy>_waves.nc to the floe's rigid period and zip them (F<n>_waves.zip)."""
+    import tempfile, zipfile
+    fn = f"{fl}_waves.zip"
+    have, n = [], 0
+    with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(f"{DATA}/{fn}", "w", zipfile.ZIP_DEFLATED) as z:
+        for b in buoys:
+            src = f"{PROC}/{campaign}/{b}/{b}_waves.nc"
+            if not os.path.exists(src):
+                continue
+            with xr.open_dataset(src) as d:
+                c = d.sel(time=slice(t0, t1)).load()
+            if not c.sizes["time"]:
+                continue
+            c.attrs.update(
+                title=c.attrs.get("title", b) + f", cut to floe {fl} rigid period",
+                floe=fl, floe_rigid_period=f"{t0:%Y-%m-%d %H:%M} to {t1:%Y-%m-%d %H:%M} UTC",
+                time_coverage_start=str(c.time.values[0])[:19] + "Z",
+                time_coverage_end=str(c.time.values[-1])[:19] + "Z",
+                history=c.attrs.get("history", "") + f"; {pd.Timestamp.now():%Y-%m-%d} cut to floe {fl} "
+                        "rigid period for the floe-rotation website",
+                source_file=f"processed_OMB/{campaign}/{b}/{b}_waves.nc")
+            out = f"{tmp}/{fl}_{b}_waves.nc"
+            enc = {v: {"zlib": True, "complevel": 4} for v in c.data_vars if c[v].dtype.kind == "f"}
+            c.to_netcdf(out, encoding=enc)
+            z.write(out, os.path.basename(out))
+            have.append(b)
+            n += c.sizes["time"]
+    if not have:
+        os.remove(f"{DATA}/{fn}")
+        return None, []
+    return dict(name=fn, rows=n, what=f"wave spectra, Hs, Tm01, T02 (NetCDF, rigid period): "
+                                      f"{', '.join(have)}"), have
+
+
 def main():
     floes = pd.read_csv(f"{ROT}/floes.csv", parse_dates=["start", "end"])
     rot = pd.read_parquet(f"{ROT}/rotation_set.parquet")
@@ -217,6 +255,7 @@ def main():
         rcsv.round(4).to_csv(f"{DATA}/{fl}_rotation.csv", index=False)
         info = INFO[fl]
         sat = satellite(fl)
+        wfile, wbuoys = waves(fl, f.campaign, buoys, f.start, f.end)
         out.append(dict(id=fl, campaign=f.campaign, buoys=buoys, n=int(f.n_buoys),
                         start=str(f.start)[:16], end=str(f.end)[:16],
                         days=r((f.end - f.start) / pd.Timedelta("1D"), 1),
@@ -228,7 +267,8 @@ def main():
                                     what="hourly rotation of every segment"),
                                dict(name=f"{fl}_buoys.csv", rows=len(bdf),
                                     what="hourly buoy positions (lat/lon + EPSG:3413)"),
-                               sat["file"]],
+                               sat["file"]] + ([wfile] if wfile else []),
+                        waves=dict(buoys=wbuoys, missing=[b for b in buoys if b not in wbuoys]),
                         sat=dict(by=sat["by"], first=sat["first"]),
                         **info))
     for fn in ("floes.csv", "pair_segments.csv", "triplet_segments.csv"):

@@ -178,7 +178,7 @@ footer a{color:#fff}
   <h2>Data files</h2>
   <div class="cols">
    <div>
-    <p>Each floe above has its own files: rotation, buoy positions and a list of satellite images. The whole catalogue is here:</p>
+    <p>Each floe above has its own files: rotation, buoy positions, a list of satellite images and the wave spectra (one NetCDF per buoy, cut to the rigid period, in a zip). The whole catalogue is here:</p>
     <div class="dls" id="catdl"></div>
     <h3 style="margin-top:22px">Columns in the rotation files</h3>
     <div class="scroll"><table><tbody>
@@ -229,6 +229,11 @@ async function getText(name){ const r = await fetch("data/" + name); if (!r.ok) 
 async function save(name){
   if (!window.claude) { const a = document.createElement("a"); a.href = "data/" + name; a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }  // normal website (GitHub Pages)
   try {
+    if (name.endsWith(".zip")) {
+      if (!dl) { toast("Downloads are not available here: get " + name + " from the GitHub site"); return; }
+      const r = await fetch("data/" + name); if (!r.ok) throw new Error(r.status);
+      await dl.save({filename: name, data: await r.blob()}); toast("Saved " + name); return;
+    }
     const text = await getText(name);
     if (dl) { await dl.save({filename: name, data: text}); toast("Saved " + name); return; }
     await navigator.clipboard.writeText(text); toast("Downloads are not available here, so " + name + " was copied to the clipboard");
@@ -239,7 +244,7 @@ async function copy(name){
   catch (e) { toast("Copy was refused by the browser"); }
 }
 function fileBtns(files, primFirst){
-  return files.map((f, i) => `<button class="${primFirst && i === 0 ? "prim" : ""}" data-save="${esc(f.name)}">Download ${esc(f.name)}<small>${esc(f.what)}${f.rows ? " · " + f.rows.toLocaleString("en") + " rows" : ""}</small></button>`).join("")
+  return files.map((f, i) => `<button class="${primFirst && i === 0 ? "prim" : ""}" data-save="${esc(f.name)}">Download ${esc(f.name)}<small>${esc(f.what)}${f.rows ? " · " + f.rows.toLocaleString("en") + (f.name.endsWith(".zip") ? " spectra" : " rows") : ""}</small></button>`).join("")
     + `<a class="btn" href="data/${esc(files[0].name)}" target="_blank" rel="noopener">Open ${esc(files[0].name)}</a>`;
 }
 
@@ -341,6 +346,7 @@ function render(){
         <div class="scroll"><table class="stack"><thead><tr><th>Segment</th><th>Buoys</th><th>Period</th><th class="n">Length</th><th>Size · spread</th><th class="n">Max turn</th></tr></thead><tbody>${segRows}</tbody></table></div>
         <h4 style="margin:18px 0 8px;font:600 15px Inter">Data for ${f.id}</h4>
         <div class="dls">${fileBtns(f.files, true)}</div>
+        ${f.waves && f.waves.missing.length ? `<p class="ctitle" style="margin-top:6px">No wave spectra in our archive for ${f.waves.missing.map(short).map(esc).join(", ")}.</p>` : ""}
        </div>
       </div>
     </article>`;
