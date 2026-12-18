@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite views of floes F5–F7</title>
+<meta name="claude:search" content="Gallery of 10 km satellite crops (Sentinel-1 radar and MODIS) around three buoy-tracked sea-ice floes in their first ten days, each with its floe segmentation. Switch each tile between the image, floe outlines and coloured floes, mark whether the floe is visible, and download the georeferenced crops. Part of the floe rotation sets website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08141b);--ink:light-dark(#0d1b22,#e8f0f3);--mute:light-dark(#4a5c66,#9fb3bd);--line:light-dark(#d5e0e5,#1f3440);--zone:light-dark(#eef4f6,#0f2029);--sea:#0b2e3f;--red:#d7262e;--redt:light-dark(#b31c23,#ff6b70);--yes:light-dark(#0d6b4f,#5fd3a5);--may:light-dark(#8a5a00,#ffc65c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+header{background:var(--sea);color:#e8f0f3;padding:14px max(5vw,16px) clamp(24px,3vw,40px)}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;margin-bottom:clamp(18px,3vw,30px);font-size:15px}
+nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
+nav a{color:#c9dde5;text-decoration:none;padding:10px 0}
+nav a:hover,nav a[aria-current]{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,44px);align-items:center;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;max-width:22ch}
+.lead{font-size:18px;color:#c9dde5;max-width:58ch;margin:14px 0 16px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#c9dde5}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair img{width:100%;display:block;border-radius:8px;background:#fff}
+.pair p{grid-column:1/-1;font-size:13px;color:#a9c3ce;margin:0}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 13px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tally{font-size:15px;color:var(--mute);margin-left:auto}.tally b{color:var(--ink)}
+main{padding:10px max(5vw,16px) 40px;max-width:1500px;margin:0 auto}
+h2{font-size:30px;margin:30px 0 4px}
+.sub{color:var(--mute);margin:0 0 4px;max-width:90ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.card.v-yes{border-color:var(--yes);box-shadow:0 0 0 2px var(--yes)}
+.card.v-maybe{border-color:var(--may);box-shadow:0 0 0 2px var(--may)}
+.card.v-no{opacity:.55}
+.card img{width:100%;height:auto;display:block;background:#fff;cursor:zoom-in;aspect-ratio:1/1.04;object-fit:contain}
+.view{display:flex;border-bottom:1px solid var(--line)}
+.view button{flex:1;font:inherit;font-size:13px;font-weight:600;min-height:40px;border:0;background:var(--zone);color:var(--mute);cursor:pointer}
+.view button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 -3px 0 var(--redt)}
+.view button:disabled{opacity:.4;cursor:default}
+.meta{padding:10px 12px 12px}
+.meta .t{font-weight:600}.meta .d{font-size:13px;color:var(--mute)}
+.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--zone);margin-left:6px}
+.vote{display:flex;gap:6px;margin-top:8px}
+.vote button{flex:1;font:inherit;font-size:14px;font-weight:600;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer}
+.vote button[aria-pressed=true][data-v=yes]{background:var(--yes);border-color:var(--yes);color:#fff}
+.vote button[aria-pressed=true][data-v=maybe]{background:var(--may);border-color:var(--may);color:#fff}
+.vote button[aria-pressed=true][data-v=no]{background:var(--mute);border-color:var(--mute);color:#fff}
+.note{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dls a small{font-weight:400;font-size:13px;color:var(--mute);margin-left:6px}
+.files{background:var(--zone);padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.files .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.files ul{padding-left:20px;margin:6px 0}.files li{margin:5px 0}
+code{overflow-wrap:anywhere;font-size:.92em}
+footer{background:var(--sea);color:#a9c3ce;font-size:14px;padding:24px max(5vw,16px)}
+footer a{color:#fff}
+dialog{border:0;padding:0;max-width:min(96vw,900px);background:#fff;border-radius:10px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{display:block;width:100%;height:auto}
+dialog .dv{display:flex;gap:4px;padding:6px;background:#0b2e3f}
+dialog .dv button{flex:1;min-height:40px;font:inherit;font-weight:600;border:0;border-radius:6px;background:#123f55;color:#c9dde5;cursor:pointer}
+dialog .dv button[aria-pressed=true]{background:#fff;color:#0b2e3f}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:860px){.hero,.files .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <nav><b>Floe rotation sets</b><a href="index.html#floes">Floes</a><a href="thickness.html">Thickness</a><a href="satellite.html" aria-current="page">Satellite</a><a href="#files">Data</a></nav>
+ <div class="hero">
+  <div>
+   <h1>Can the buoy floes be seen from space?</h1>
+   <p class="lead">Every Sentinel-1 radar image over floes F5–F7 in their first 10 days, plus the F5 MODIS images, cut to 10 × 10 km around the floe centre and segmented into floes. Switch a tile between the image, the floe outlines and the coloured floes.</p>
+   <div class="key"><span><i style="background:#ff2020"></i>floe centre (pair midpoint, F5 triplet centroid)</span><span><i style="border:2px solid cyan"></i>buoy</span><span><i style="border:2px solid cyan;border-radius:2px"></i>buoy estimated in a reporting gap</span><span><i style="border:2px solid orange"></i>OMB_469010</span><span><i style="background:yellow"></i>floe outline</span></div>
+  </div>
+  <div class="pair"><img src="data/satellite/F5/F5_S1_20260831T1850.png" alt="F5 Sentinel-1 crop on 31 Aug 2026"><img src="data/satellite/F5/F5_S1_20260831T1850_overlay.png" alt="The same crop with the segmented floe outlines"><p>F5, 31 Aug 2026, 8 h after deployment: radar (left) and segmented floe outlines (right).</p></div>
+ </div>
+</header>
+<div class="bar">
+ <div class="seg" id="fF" role="group" aria-label="Floe"></div>
+ <div class="seg" id="fS" role="group" aria-label="Sensor"></div>
+ <div class="seg" id="fW" role="group" aria-label="Show"></div>
+ <div class="seg" id="fV" role="group" aria-label="Mark"></div>
+ <button class="btn" id="copy">Copy marks</button>
+ <span class="tally" id="tally"></span>
+</div>
+<main id="main"><p>Loading…</p></main>
+<section class="files" id="files"><div class="in">
+ <div>
+  <h2 style="margin-top:0">Data files</h2>
+  <p>One zip per floe with every crop as GeoTIFF (image and floe labels on the same 20 m grid) and the PNGs, plus the table of all crops.</p>
+  <div class="dls" id="dls"></div>
+ </div>
+ <div>
+  <h3 style="margin:0 0 6px;font:700 20px 'Inter Tight'">How the crops were made</h3>
+  <ul>
+   <li><b>Images:</b> Copernicus Sentinel-1C EW (HH, 40 m) and NASA MODIS band 1 (250 m) matched to the buoys (image within 2 h of a GPS fix, buoy inside the footprint). The originals are untouched; these are copies.</li>
+   <li><b>Grid:</b> 10 × 10 km, north up, 20 m pixels, centred on the floe centre at the image time. Buoy positions are interpolated to the image time.</li>
+   <li><b>SAR segmentation:</b> the full scene, SNAP γ⁰ calibration, then the U-Net (single run, HV sub-swath balanced) → probability watershed → random-forest merge, small-floe setting (12 px). Labels cut to the crop afterwards.</li>
+   <li><b>MODIS segmentation:</b> the U-Net (ResNet-34) water / ice / boundary / cloud model with the boundary-probability floe split, run on the whole 500 km cut-out, then cut to the crop. At 250 m a 3–4 km floe is only ~15 pixels wide.</li>
+   <li>The F6 and F7 MODIS images are left out: too cloudy and too coarse to show the floes.</li>
+  </ul>
+ </div>
+</div></section>
+<footer>Floe rotation sets · <a href="index.html">floe catalogue</a> · <a href="thickness.html">ice thickness</a> · contains modified Copernicus Sentinel data 2026 and NASA MODIS data.</footer>
+<dialog id="dlg"><div class="dv" id="dv"></div><img id="big" alt=""></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+const D = [{"id": "F5_S1_20260831T1850", "f": "F5", "s": "S1", "p": "S1C", "t": "2026-08-31 18:50", "day": 0.36, "cc": null, "est": "", "v": 1.0, "nf": 26, "ca": 28.51, "img": "data/satellite/F5/F5_S1_20260831T1850.png", "ovl": "data/satellite/F5/F5_S1_20260831T1850_overlay.png", "seg": "data/satellite/F5/F5_S1_20260831T1850_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260831T185013_20260831T185113_009243_0125D5_FA5A.SAFE"}, {"id": "F5_MODIS_20260902T1417", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-02 14:17", "day": 2.17, "cc": 49, "est": "", "v": 1.0, "nf": 7, "ca": 75.88, "img": "data/satellite/F5/F5_MODIS_20260902T1417.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T1417_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T1417_seg.png", "img_id": "MYD02QKM.A2026245.1415.061.2026246151929.hdf"}, {"id": "F5_MODIS_20260902T1552", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-02 15:52", "day": 2.24, "cc": 41, "est": "", "v": 1.0, "nf": 15, "ca": 16.27, "img": "data/satellite/F5/F5_MODIS_20260902T1552.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T1552_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T1552_seg.png", "img_id": "MYD02QKM.A2026245.1550.061.2026246151928.hdf"}, {"id": "F5_MODIS_20260902T1732", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-02 17:32", "day": 2.31, "cc": 43, "est": "", "v": 1.0, "nf": 23, "ca": 14.88, "img": "data/satellite/F5/F5_MODIS_20260902T1732.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T1732_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T1732_seg.png", "img_id": "MYD02QKM.A2026245.1730.061.2026246153314.hdf"}, {"id": "F5_MODIS_20260902T1912", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-02 19:12", "day": 2.38, "cc": 35, "est": "", "v": 1.0, "nf": 27, "ca": 13.03, "img": "data/satellite/F5/F5_MODIS_20260902T1912.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T1912_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T1912_seg.png", "img_id": "MYD02QKM.A2026245.1910.061.2026246154941.hdf"}, {"id": "F5_MODIS_20260902T1937", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-02 19:37", "day": 2.4, "cc": 49, "est": "", "v": 1.0, "nf": 12, "ca": 25.82, "img": "data/satellite/F5/F5_MODIS_20260902T1937.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T1937_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T1937_seg.png", "img_id": "MOD02QKM.A2026245.1935.061.2026246073344.hdf"}, {"id": "F5_MODIS_20260902T2047", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-02 20:47", "day": 2.44, "cc": 36, "est": "", "v": 1.0, "nf": 26, "ca": 15.07, "img": "data/satellite/F5/F5_MODIS_20260902T2047.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T2047_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T2047_seg.png", "img_id": "MYD02QKM.A2026245.2045.061.2026246153107.hdf"}, {"id": "F5_MODIS_20260902T2117", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-02 21:17", "day": 2.46, "cc": 41, "est": "", "v": 1.0, "nf": 24, "ca": 14.48, "img": "data/satellite/F5/F5_MODIS_20260902T2117.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T2117_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T2117_seg.png", "img_id": "MOD02QKM.A2026245.2115.061.2026246073344.hdf"}, {"id": "F5_MODIS_20260902T2227", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-02 22:27", "day": 2.51, "cc": 39, "est": "", "v": 1.0, "nf": 23, "ca": 12.76, "img": "data/satellite/F5/F5_MODIS_20260902T2227.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T2227_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T2227_seg.png", "img_id": "MYD02QKM.A2026245.2225.061.2026246154341.hdf"}, {"id": "F5_MODIS_20260902T2257", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-02 22:57", "day": 2.53, "cc": 38, "est": "", "v": 1.0, "nf": 25, "ca": 12.63, "img": "data/satellite/F5/F5_MODIS_20260902T2257.png", "ovl": "data/satellite/F5/F5_MODIS_20260902T2257_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260902T2257_seg.png", "img_id": "MOD02QKM.A2026245.2255.061.2026246073408.hdf"}, {"id": "F5_MODIS_20260903T0002", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 00:02", "day": 2.58, "cc": 39, "est": "", "v": 1.0, "nf": 25, "ca": 12.36, "img": "data/satellite/F5/F5_MODIS_20260903T0002.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0002_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0002_seg.png", "img_id": "MYD02QKM.A2026246.0000.061.2026246153254.hdf"}, {"id": "F5_MODIS_20260903T0032", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 00:32", "day": 2.6, "cc": 39, "est": "", "v": 1.0, "nf": 23, "ca": 12.3, "img": "data/satellite/F5/F5_MODIS_20260903T0032.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0032_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0032_seg.png", "img_id": "MOD02QKM.A2026246.0030.061.2026246131206.hdf"}, {"id": "F5_MODIS_20260903T0142", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 01:42", "day": 2.65, "cc": 41, "est": "", "v": 1.0, "nf": 17, "ca": 13.36, "img": "data/satellite/F5/F5_MODIS_20260903T0142.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0142_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0142_seg.png", "img_id": "MYD02QKM.A2026246.0140.061.2026246153241.hdf"}, {"id": "F5_MODIS_20260903T0212", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 02:12", "day": 2.67, "cc": 38, "est": "", "v": 1.0, "nf": 23, "ca": 12.1, "img": "data/satellite/F5/F5_MODIS_20260903T0212.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0212_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0212_seg.png", "img_id": "MOD02QKM.A2026246.0210.061.2026246131159.hdf"}, {"id": "F5_MODIS_20260903T0322", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 03:22", "day": 2.72, "cc": 35, "est": "", "v": 1.0, "nf": 5, "ca": 45.91, "img": "data/satellite/F5/F5_MODIS_20260903T0322.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0322_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0322_seg.png", "img_id": "MYD02QKM.A2026246.0320.061.2026246153424.hdf"}, {"id": "F5_MODIS_20260903T0347", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 03:47", "day": 2.74, "cc": 33, "est": "", "v": 1.0, "nf": 24, "ca": 13.09, "img": "data/satellite/F5/F5_MODIS_20260903T0347.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0347_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0347_seg.png", "img_id": "MOD02QKM.A2026246.0345.061.2026246131202.hdf"}, {"id": "F5_MODIS_20260903T0527", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 05:27", "day": 2.81, "cc": 38, "est": "", "v": 1.0, "nf": 26, "ca": 13.95, "img": "data/satellite/F5/F5_MODIS_20260903T0527.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0527_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0527_seg.png", "img_id": "MOD02QKM.A2026246.0525.061.2026246131206.hdf"}, {"id": "F5_MODIS_20260903T0707", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 07:07", "day": 2.87, "cc": 38, "est": "", "v": 1.0, "nf": 8, "ca": 23.08, "img": "data/satellite/F5/F5_MODIS_20260903T0707.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0707_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0707_seg.png", "img_id": "MOD02QKM.A2026246.0705.061.2026247172130.hdf"}, {"id": "F5_MODIS_20260903T0842", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 08:42", "day": 2.94, "cc": 45, "est": "", "v": 1.0, "nf": 5, "ca": 14.48, "img": "data/satellite/F5/F5_MODIS_20260903T0842.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T0842_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T0842_seg.png", "img_id": "MOD02QKM.A2026246.0840.061.2026247172101.hdf"}, {"id": "F5_MODIS_20260903T1452", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 14:52", "day": 3.2, "cc": 56, "est": "", "v": 1.0, "nf": 5, "ca": null, "img": "data/satellite/F5/F5_MODIS_20260903T1452.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T1452_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T1452_seg.png", "img_id": "MYD02QKM.A2026246.1450.061.2026247151340.hdf"}, {"id": "F5_MODIS_20260903T1812", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 18:12", "day": 3.34, "cc": 51, "est": "", "v": 1.0, "nf": 19, "ca": 14.41, "img": "data/satellite/F5/F5_MODIS_20260903T1812.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T1812_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T1812_seg.png", "img_id": "MYD02QKM.A2026246.1810.061.2026247151938.hdf"}, {"id": "F5_MODIS_20260903T1947", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 19:47", "day": 3.4, "cc": 50, "est": "", "v": 1.0, "nf": 25, "ca": 14.08, "img": "data/satellite/F5/F5_MODIS_20260903T1947.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T1947_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T1947_seg.png", "img_id": "MYD02QKM.A2026246.1945.061.2026247151916.hdf"}, {"id": "F5_MODIS_20260903T2017", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 20:17", "day": 3.42, "cc": 56, "est": "", "v": 1.0, "nf": 0, "ca": null, "img": "data/satellite/F5/F5_MODIS_20260903T2017.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T2017_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T2017_seg.png", "img_id": "MOD02QKM.A2026246.2015.061.2026247074057.hdf"}, {"id": "F5_MODIS_20260903T2127", "f": "F5", "s": "MODIS", "p": "Aqua", "t": "2026-09-03 21:27", "day": 3.47, "cc": 55, "est": "", "v": 1.0, "nf": 24, "ca": 14.35, "img": "data/satellite/F5/F5_MODIS_20260903T2127.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T2127_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T2127_seg.png", "img_id": "MYD02QKM.A2026246.2125.061.2026247152211.hdf"}, {"id": "F5_MODIS_20260903T2157", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 21:57", "day": 3.49, "cc": 48, "est": "", "v": 1.0, "nf": 20, "ca": 14.35, "img": "data/satellite/F5/F5_MODIS_20260903T2157.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T2157_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T2157_seg.png", "img_id": "MOD02QKM.A2026246.2155.061.2026247074117.hdf"}, {"id": "F5_MODIS_20260903T2332", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-03 23:32", "day": 3.56, "cc": 40, "est": "", "v": 1.0, "nf": 0, "ca": null, "img": "data/satellite/F5/F5_MODIS_20260903T2332.png", "ovl": "data/satellite/F5/F5_MODIS_20260903T2332_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260903T2332_seg.png", "img_id": "MOD02QKM.A2026246.2330.061.2026247074057.hdf"}, {"id": "F5_MODIS_20260904T0112", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-04 01:12", "day": 3.63, "cc": 58, "est": "", "v": 1.0, "nf": 14, "ca": 46.2, "img": "data/satellite/F5/F5_MODIS_20260904T0112.png", "ovl": "data/satellite/F5/F5_MODIS_20260904T0112_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260904T0112_seg.png", "img_id": "MOD02QKM.A2026247.0110.061.2026247131944.hdf"}, {"id": "F5_S1_20260905T1858", "f": "F5", "s": "S1", "p": "S1C", "t": "2026-09-05 18:58", "day": 5.37, "cc": null, "est": "", "v": 1.0, "nf": 23, "ca": 41.08, "img": "data/satellite/F5/F5_S1_20260905T1858.png", "ovl": "data/satellite/F5/F5_S1_20260905T1858_overlay.png", "seg": "data/satellite/F5/F5_S1_20260905T1858_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260905T185801_20260905T185901_009316_012857_A80B.SAFE"}, {"id": "F5_S1_20260907T1842", "f": "F5", "s": "S1", "p": "S1C", "t": "2026-09-07 18:42", "day": 7.36, "cc": null, "est": "OMB_294260;OMB_808240", "v": 1.0, "nf": 20, "ca": 18.88, "img": "data/satellite/F5/F5_S1_20260907T1842.png", "ovl": "data/satellite/F5/F5_S1_20260907T1842_overlay.png", "seg": "data/satellite/F5/F5_S1_20260907T1842_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260907T184202_20260907T184302_009345_012966_D27B.SAFE"}, {"id": "F5_MODIS_20260908T0702", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-08 07:02", "day": 7.87, "cc": 45, "est": "", "v": 1.0, "nf": 1, "ca": 100.0, "img": "data/satellite/F5/F5_MODIS_20260908T0702.png", "ovl": "data/satellite/F5/F5_MODIS_20260908T0702_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260908T0702_seg.png", "img_id": "MOD02QKM.A2026251.0700.061.2026252004857.hdf"}, {"id": "F5_MODIS_20260909T0427", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-09 04:27", "day": 8.76, "cc": 49, "est": "", "v": 1.0, "nf": 1, "ca": null, "img": "data/satellite/F5/F5_MODIS_20260909T0427.png", "ovl": "data/satellite/F5/F5_MODIS_20260909T0427_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260909T0427_seg.png", "img_id": "MOD02QKM.A2026252.0425.061.2026252130836.hdf"}, {"id": "F5_S1_20260909T1825", "f": "F5", "s": "S1", "p": "S1C", "t": "2026-09-09 18:25", "day": 9.35, "cc": null, "est": "", "v": 1.0, "nf": 13, "ca": 14.61, "img": "data/satellite/F5/F5_S1_20260909T1825.png", "ovl": "data/satellite/F5/F5_S1_20260909T1825_overlay.png", "seg": "data/satellite/F5/F5_S1_20260909T1825_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260909T182518_20260909T182618_009374_012A52_F3C3.SAFE"}, {"id": "F5_MODIS_20260910T0507", "f": "F5", "s": "MODIS", "p": "Terra", "t": "2026-09-10 05:07", "day": 9.79, "cc": 53, "est": "", "v": 1.0, "nf": 1, "ca": 96.09, "img": "data/satellite/F5/F5_MODIS_20260910T0507.png", "ovl": "data/satellite/F5/F5_MODIS_20260910T0507_overlay.png", "seg": "data/satellite/F5/F5_MODIS_20260910T0507_seg.png", "img_id": "MOD02QKM.A2026253.0505.061.2026253131245.hdf"}, {"id": "F6_S1_20260905T1858", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-05 18:58", "day": 0.31, "cc": null, "est": "", "v": 1.0, "nf": 4, "ca": 82.01, "img": "data/satellite/F6/F6_S1_20260905T1858.png", "ovl": "data/satellite/F6/F6_S1_20260905T1858_overlay.png", "seg": "data/satellite/F6/F6_S1_20260905T1858_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260905T185801_20260905T185901_009316_012857_A80B.SAFE"}, {"id": "F6_S1_20260906T1800", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-06 18:00", "day": 1.27, "cc": null, "est": "", "v": 1.0, "nf": 29, "ca": 7.59, "img": "data/satellite/F6/F6_S1_20260906T1800.png", "ovl": "data/satellite/F6/F6_S1_20260906T1800_overlay.png", "seg": "data/satellite/F6/F6_S1_20260906T1800_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260906T180007_20260906T180108_009330_0128D7_4C27.SAFE"}, {"id": "F6_S1_20260907T1841", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-07 18:41", "day": 2.29, "cc": null, "est": "", "v": 1.0, "nf": 13, "ca": 1.07, "img": "data/satellite/F6/F6_S1_20260907T1841.png", "ovl": "data/satellite/F6/F6_S1_20260907T1841_overlay.png", "seg": "data/satellite/F6/F6_S1_20260907T1841_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260907T184102_20260907T184202_009345_012966_5EF0.SAFE"}, {"id": "F6_S1_20260908T1744", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-08 17:44", "day": 3.25, "cc": null, "est": "", "v": 0.77, "nf": 1, "ca": null, "img": "data/satellite/F6/F6_S1_20260908T1744.png", "ovl": "data/satellite/F6/F6_S1_20260908T1744_overlay.png", "seg": "data/satellite/F6/F6_S1_20260908T1744_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260908T174329_20260908T174429_009359_0129D8_563F.SAFE"}, {"id": "F6_S1_20260909T1825", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-09 18:25", "day": 4.28, "cc": null, "est": "", "v": 1.0, "nf": 1, "ca": 100.0, "img": "data/satellite/F6/F6_S1_20260909T1825.png", "ovl": "data/satellite/F6/F6_S1_20260909T1825_overlay.png", "seg": "data/satellite/F6/F6_S1_20260909T1825_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260909T182518_20260909T182618_009374_012A52_F3C3.SAFE"}, {"id": "F6_S1_20260910T1906", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-10 19:06", "day": 5.31, "cc": null, "est": "", "v": 1.0, "nf": 1, "ca": 100.0, "img": "data/satellite/F6/F6_S1_20260910T1906.png", "ovl": "data/satellite/F6/F6_S1_20260910T1906_overlay.png", "seg": "data/satellite/F6/F6_S1_20260910T1906_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260910T190536_20260910T190636_009389_012ACB_4654.SAFE"}, {"id": "F6_S1_20260911T1808", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-11 18:08", "day": 6.27, "cc": null, "est": "", "v": 1.0, "nf": 2, "ca": 99.72, "img": "data/satellite/F6/F6_S1_20260911T1808.png", "ovl": "data/satellite/F6/F6_S1_20260911T1808_overlay.png", "seg": "data/satellite/F6/F6_S1_20260911T1808_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260911T180819_20260911T180919_009403_012B3F_031B.SAFE"}, {"id": "F6_S1_20260912T1849", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-12 18:49", "day": 7.3, "cc": null, "est": "", "v": 1.0, "nf": 1, "ca": 100.0, "img": "data/satellite/F6/F6_S1_20260912T1849.png", "ovl": "data/satellite/F6/F6_S1_20260912T1849_overlay.png", "seg": "data/satellite/F6/F6_S1_20260912T1849_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260912T184913_20260912T185013_009418_012BB0_A0BA.SAFE"}, {"id": "F6_S1_20260914T1833", "f": "F6", "s": "S1", "p": "S1C", "t": "2026-09-14 18:33", "day": 9.29, "cc": null, "est": "", "v": 1.0, "nf": 1, "ca": 100.0, "img": "data/satellite/F6/F6_S1_20260914T1833.png", "ovl": "data/satellite/F6/F6_S1_20260914T1833_overlay.png", "seg": "data/satellite/F6/F6_S1_20260914T1833_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260914T183324_20260914T183424_009447_012CAD_3A7D.SAFE"}, {"id": "F7_S1_20260907T1841", "f": "F7", "s": "S1", "p": "S1C", "t": "2026-09-07 18:41", "day": 1.18, "cc": null, "est": "OMB_298280", "v": 1.0, "nf": 1, "ca": 93.24, "img": "data/satellite/F7/F7_S1_20260907T1841.png", "ovl": "data/satellite/F7/F7_S1_20260907T1841_overlay.png", "seg": "data/satellite/F7/F7_S1_20260907T1841_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260907T184102_20260907T184202_009345_012966_5EF0.SAFE"}, {"id": "F7_S1_20260909T1824", "f": "F7", "s": "S1", "p": "S1C", "t": "2026-09-09 18:24", "day": 3.17, "cc": null, "est": "", "v": 1.0, "nf": 8, "ca": 42.52, "img": "data/satellite/F7/F7_S1_20260909T1824.png", "ovl": "data/satellite/F7/F7_S1_20260909T1824_overlay.png", "seg": "data/satellite/F7/F7_S1_20260909T1824_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260909T182418_20260909T182518_009374_012A52_625A.SAFE"}, {"id": "F7_S1_20260910T1906", "f": "F7", "s": "S1", "p": "S1C", "t": "2026-09-10 19:06", "day": 4.2, "cc": null, "est": "", "v": 1.0, "nf": 14, "ca": 57.01, "img": "data/satellite/F7/F7_S1_20260910T1906.png", "ovl": "data/satellite/F7/F7_S1_20260910T1906_overlay.png", "seg": "data/satellite/F7/F7_S1_20260910T1906_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260910T190536_20260910T190636_009389_012ACB_4654.SAFE"}, {"id": "F7_S1_20260911T1808", "f": "F7", "s": "S1", "p": "S1C", "t": "2026-09-11 18:08", "day": 5.16, "cc": null, "est": "", "v": 0.51, "nf": 0, "ca": null, "img": "data/satellite/F7/F7_S1_20260911T1808.png", "ovl": "data/satellite/F7/F7_S1_20260911T1808_overlay.png", "seg": "data/satellite/F7/F7_S1_20260911T1808_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260911T180819_20260911T180919_009403_012B3F_031B.SAFE"}, {"id": "F7_S1_20260912T1849", "f": "F7", "s": "S1", "p": "S1C", "t": "2026-09-12 18:49", "day": 6.19, "cc": null, "est": "", "v": 1.0, "nf": 17, "ca": 58.75, "img": "data/satellite/F7/F7_S1_20260912T1849.png", "ovl": "data/satellite/F7/F7_S1_20260912T1849_overlay.png", "seg": "data/satellite/F7/F7_S1_20260912T1849_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260912T184913_20260912T185013_009418_012BB0_A0BA.SAFE"}, {"id": "F7_S1_20260914T1832", "f": "F7", "s": "S1", "p": "S1C", "t": "2026-09-14 18:32", "day": 8.17, "cc": null, "est": "", "v": 1.0, "nf": 3, "ca": 94.12, "img": "data/satellite/F7/F7_S1_20260914T1832.png", "ovl": "data/satellite/F7/F7_S1_20260914T1832_overlay.png", "seg": "data/satellite/F7/F7_S1_20260914T1832_seg.png", "img_id": "S1C_EW_GRDM_1SDH_20260914T183224_20260914T183324_009447_012CAD_569D.SAFE"}];
+const ZIPS = [{"href": "data/satellite/F5_satellite_crops.zip", "label": "F5 crops (zip)", "size": "16.2 MB, 33 images"}, {"href": "data/satellite/F6_satellite_crops.zip", "label": "F6 crops (zip)", "size": "11.4 MB, 9 images"}, {"href": "data/satellite/F7_satellite_crops.zip", "label": "F7 crops (zip)", "size": "7.2 MB, 6 images"}, {"href": "data/satellite/satellite_crops.csv", "label": "satellite_crops.csv", "size": "table"}];
+const KEY = "floe-sat-marks-v1";
+let V = {};
+try { V = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F = {floe: "all", sensor: "S1", show: "img", mark: "all"};
+const VIEWS = {img: "Image", ovl: "Outlines", seg: "Floes"};
+const opts = {fF: ["floe", ["all", "F5", "F6", "F7"], {all: "All floes"}],
+              fS: ["sensor", ["S1", "MODIS", "all"], {S1: "Sentinel-1", MODIS: "MODIS (F5)", all: "Both"}],
+              fW: ["show", ["img", "ovl", "seg"], VIEWS],
+              fV: ["mark", ["all", "todo", "yes", "maybe", "no"], {all: "Any mark", todo: "Not marked", yes: "Yes", maybe: "Maybe", no: "No"}]};
+for (const [id, [k, vals, lab]] of Object.entries(opts))
+  document.getElementById(id).innerHTML = vals.map(v => `<button data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}">${lab[v] || v}</button>`).join("");
+const STORY = {F5: "IS14 · deployed 31 Aug · triplet ArctSum_01, OMB_808240, OMB_294260 (3.3 km apart)",
+               F6: "IS17 · deployed 5 Sep · pair SIMB3_841360 + ArctSum_02 (525 m apart)",
+               F7: "IS18 · deployed 6 Sep · pair ArctSum_03 + OMB_298280 (1.9 km apart; OMB_298280 silent after 13 Sep)"};
+const src = (r, w) => w === "ovl" ? r.ovl : w === "seg" ? r.seg : r.img;
+const view = {};   // per-card override
+function card(r) {
+  const w = view[r.id] || (F.show !== "img" && !r.seg ? "img" : F.show);
+  const v = V[r.id]?.v || "";
+  const det = [r.s === "S1" ? "Sentinel-1 EW HH" : `MODIS ${esc(r.p)}, ${r.cc}% cloud`, `day ${r.day}`];
+  if (r.nf != null) det.push(`${r.nf} floes in crop` + (r.ca ? `, centre floe ${r.ca} km²` : ", centre not in a floe"));
+  const warn = [r.est ? `estimated: ${esc(r.est)}` : "", r.v < 1 ? `${Math.round(r.v * 100)}% covered` : ""].filter(Boolean);
+  return `<div class="card ${v ? "v-" + v : ""}" data-id="${r.id}">
+   <div class="view" role="group" aria-label="View">${Object.entries(VIEWS).map(([k, l]) => `<button data-w="${k}" aria-pressed="${w === k}" ${k !== "img" && !r.seg ? "disabled" : ""}>${l}</button>`).join("")}</div>
+   <img src="${esc(src(r, w))}" alt="${esc(r.f)} ${esc(r.s)} ${esc(r.t)} UTC, ${VIEWS[w]}" loading="lazy">
+   <div class="meta"><div class="t">${esc(r.t)} UTC<span class="tag">${esc(r.s)}</span></div>
+    <div class="d">${det.join(" · ")}${warn.length ? "<br>" + warn.join(" · ") : ""}</div>
+    <div class="vote">${["yes", "maybe", "no"].map(x => `<button data-v="${x}" aria-pressed="${v === x}">${x === "yes" ? "Visible" : x === "maybe" ? "Maybe" : "Not visible"}</button>`).join("")}</div>
+    <input class="note" id="n-${r.id}" placeholder="Note (optional)" value="${esc(V[r.id]?.n || "")}" aria-label="Note">
+   </div></div>`;
+}
+function rows() {
+  return D.filter(r => (F.floe === "all" || r.f === F.floe) && (F.sensor === "all" || r.s === F.sensor) &&
+    (F.mark === "all" || (F.mark === "todo" ? !V[r.id]?.v : V[r.id]?.v === F.mark)));
+}
+function render() {
+  const rs = rows(), fl = [...new Set(rs.map(r => r.f))];
+  document.getElementById("main").innerHTML = fl.length ? fl.map(f => {
+    const x = rs.filter(r => r.f === f);
+    return `<h2 id="${f.toLowerCase()}">${f}</h2><p class="sub">${STORY[f]} · ${x.length} image${x.length > 1 ? "s" : ""}</p><div class="grid">${x.map(card).join("")}</div>`;
+  }).join("") : `<p>No images match these filters.</p>`;
+  tally();
+}
+function tally() {
+  const c = {yes: 0, maybe: 0, no: 0};
+  D.forEach(r => { if (V[r.id]?.v) c[V[r.id].v]++; });
+  document.getElementById("tally").innerHTML = `<b>${c.yes + c.maybe + c.no}</b> of ${D.length} marked · ${c.yes} visible · ${c.maybe} maybe · ${c.no} not`;
+}
+function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("on"), 2500); }
+document.getElementById("dls").innerHTML = ZIPS.map(z => `<a class="btn" href="${esc(z.href)}" download>${esc(z.label)}<small>${esc(z.size)}</small></a>`).join("");
+
+document.querySelector(".bar").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  F[b.dataset.k] = b.dataset.v;
+  if (b.dataset.k === "show") for (const k in view) delete view[k];
+  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+let cur = null;
+function showBig(r, w) {
+  cur = r; const g = document.getElementById("big"); g.src = src(r, w); g.alt = `${r.f} ${r.t} ${VIEWS[w]}`;
+  document.getElementById("dv").innerHTML = Object.entries(VIEWS).map(([k, l]) => `<button data-w="${k}" aria-pressed="${k === w}" ${k !== "img" && !r.seg ? "disabled" : ""}>${l}</button>`).join("");
+}
+document.getElementById("dv").addEventListener("click", e => { const b = e.target.closest("button[data-w]"); if (b && cur) showBig(cur, b.dataset.w); });
+document.getElementById("main").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  const r = D.find(x => x.id === c.dataset.id);
+  const vb = e.target.closest(".view button");
+  if (vb) { view[r.id] = vb.dataset.w; c.outerHTML = card(r); return; }
+  if (e.target.tagName === "IMG") { showBig(r, view[r.id] || (r.seg ? F.show : "img")); document.getElementById("dlg").showModal(); return; }
+  const b = e.target.closest(".vote button"); if (!b) return;
+  const nv = V[r.id]?.v === b.dataset.v ? "" : b.dataset.v;
+  V[r.id] = {...(V[r.id] || {}), v: nv, at: new Date().toISOString()}; save();
+  c.className = "card" + (nv ? " v-" + nv : "");
+  c.querySelectorAll(".vote button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === nv));
+  tally();
+});
+document.getElementById("main").addEventListener("input", e => {
+  if (!e.target.classList.contains("note")) return;
+  const id = e.target.closest(".card").dataset.id;
+  V[id] = {...(V[id] || {}), n: e.target.value}; save();
+});
+document.getElementById("dlg").addEventListener("click", e => { if (e.target.id === "dlg" || e.target.id === "big") e.currentTarget.close(); });
+document.getElementById("copy").addEventListener("click", async () => {
+  const lines = ["floe\tsensor\timage_time_utc\tday\tvisible\tnote\timage_id"];
+  D.forEach(r => lines.push([r.f, r.s, r.t, r.day, V[r.id]?.v || "", (V[r.id]?.n || "").replace(/\s+/g, " "), r.img_id].join("\t")));
+  try { await navigator.clipboard.writeText(lines.join("\n")); toast(`Copied ${D.length} rows (tab separated)`); }
+  catch (e) { toast("Copy was blocked by the browser"); }
+});
+addEventListener("claude:export", e => e.detail.setRows?.("#main", D.map(r => ({Floe: r.f, Sensor: r.s, "Time (UTC)": r.t, Day: r.day, Visible: V[r.id]?.v || "", Note: V[r.id]?.n || "", Image: r.img_id}))));
+render();
+}
+</script>
+</body>
+</html>

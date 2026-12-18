@@ -13,6 +13,8 @@ rotation and rigidity charts, caveats and downloadable CSV files (`data/`), plus
 - `data/floes.csv`, `pair_segments.csv`, `triplet_segments.csv`, `all_floes_rotation.csv` – full catalogue
 - `thickness.html` – GEM-2 ice thickness / Magnaprobe snow surveys on F5–F7, paired with the buoys
 - `data/thickness/` – thickness figures, per-floe zips and `thickness_stations.csv` (written by `../build_thickness_set.py`)
+- `satellite.html` – 10 km Sentinel-1 / MODIS crops around F5–F7 (first 10 days) with floe segmentation (image / outlines / floes)
+- `data/satellite/` – crop PNGs, per-floe zips (GeoTIFF image + labels), `satellite_crops.csv` (written by `../satellite/seg/build_web_satellite.py`)
 - `build_web_data.py` – regenerates `data/` from the analysis (`build_rotation_set.py`, run first)
 
 Rotation is anticlockwise-positive, hourly, UTC, relative to each segment start. The floe centre is the
