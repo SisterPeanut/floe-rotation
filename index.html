@@ -112,7 +112,7 @@ footer a{color:#fff}
 <body>
 <header id="top" class="band">
  <div class="wrap">
-  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#com">Floe centre</a><a href="#method">Method</a><a href="#data">Data</a></nav>
+  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#com">Floe centre</a><a href="#method">Method</a><a href="thickness.html">Thickness</a><a href="#data">Data</a></nav>
   <div class="hero">
    <div>
     <h1>Rotation of sea-ice floes from buoys on the same floe</h1>
@@ -330,7 +330,7 @@ function render(){
          <dt>Angle noise</dt><dd>about ${f.noise < 0.1 ? "<0.1" : f.noise.toFixed(1)}°</dd>
          <dt>Position</dt><dd>${f.lat.toFixed(1)}°N, ${Math.abs(f.lon).toFixed(1)}°${f.lon < 0 ? "W" : "E"}</dd>
         </dl>
-        <div class="box ${f.exp ? "odn" : ""}"><h4>${f.exp ? "Thickness and GoPro data" : "Thickness and photos"}</h4>${esc(f.extra)}</div>
+        <div class="box ${f.exp ? "odn" : ""}"><h4>${f.exp ? "Thickness and GoPro data" : "Thickness and photos"}</h4>${esc(f.extra)}${f.exp ? `<p style="margin:8px 0 0"><a class="btn prim" href="thickness.html#${f.id.toLowerCase()}">Ice thickness and snow depth for ${f.id} →</a></p>` : ""}</div>
         ${satBox(f)}
         ${f.caveats.length ? `<div class="box"><h4>Keep in mind</h4><ul>${f.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
        </div>

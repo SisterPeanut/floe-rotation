@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice thickness and snow depth on floes F5–F7</title>
+<meta name="claude:search" content="Ice thickness (GEM-2 electromagnetic sounding) and snow depth (Magnaprobe) surveys on three sea-ice floes whose rotation is measured by drifting buoys. A table pairs each survey with the buoy it was walked around, and each floe has a figure of survey courses, thickness maps and snow/ice profiles, with CSV and zip downloads. Part of the floe rotation sets website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08141b);--ink:light-dark(#0d1b22,#e8f0f3);--mute:light-dark(#4a5c66,#9fb3bd);
+--line:light-dark(#d5e0e5,#1f3440);--zone:light-dark(#eef4f6,#0f2029);
+--sea:#0b2e3f;--sea2:#123f55;--ice:#f3f8fa;--red:#d7262e;--redt:light-dark(#b31c23,#ff6b70);--orange:light-dark(#b35a00,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+p{max-width:72ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:.92em}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;flex-direction:column;justify-content:center;text-decoration:none}
+.btn:hover{border-color:var(--redt)}
+.btn small{font-weight:400;font-size:13px;color:var(--mute)}
+.prim{background:var(--red);border-color:var(--red);color:#fff}.prim small{color:#ffe1e2}
+.prim:hover{background:#b31c23}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dls{display:flex;flex-wrap:wrap;gap:8px}
+
+#top{background:var(--sea);color:var(--ice);padding-top:14px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;margin-bottom:clamp(20px,3vw,36px);font-size:15px}
+nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
+nav a{color:#c9dde5;text-decoration:none;padding:10px 0}
+nav a:hover,nav a[aria-current]{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:18px;color:#c9dde5;max-width:56ch;margin:16px 0 24px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2b5468}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid #2b5468}
+.figs b{display:block;font:700 clamp(30px,4vw,42px)/1 "Inter Tight";color:#fff}
+.figs span{font-size:14px;color:#a9c3ce}
+.heroimg{background:#fff;border-radius:10px;padding:6px;display:block}
+.heroimg img{width:100%;height:auto;display:block;border-radius:6px}
+.mapnote{font-size:13px;color:#a9c3ce;margin-top:8px}
+
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:10px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.f td{border-top:2px solid var(--ink)}
+.np{color:var(--orange);font-weight:600}
+.floe{border-top:2px solid var(--ink);padding:26px 0 34px}
+.fhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:10px}
+.fid{font:700 44px/1 "Inter Tight";color:var(--redt)}
+figure{margin:16px 0;background:#fff;border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;display:block}
+.box{background:var(--zone);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.box h4{margin:0 0 4px;font:600 15px Inter}
+.box ul{margin:4px 0 0;padding-left:18px}.box li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+footer{background:var(--sea);color:#a9c3ce;font-size:14px}
+footer a{color:#fff}
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header id="top" class="band">
+ <div class="wrap">
+  <nav><b>Floe rotation sets</b><a href="index.html#floes">Floes</a><a href="index.html#method">Method</a><a href="thickness.html" aria-current="page">Thickness</a><a href="#files">Data</a></nav>
+  <div class="hero">
+   <div>
+    <h1>Every thickness survey on F5–F7 was walked around a buoy</h1>
+    <p class="lead">Ice thickness from a GEM-2 electromagnetic sounder and snow depth from a Magnaprobe, measured at Oden ice stations IS14, IS17 and IS18 on the floes whose rotation the buoys record. Each survey is paired with the buoy it was done at.</p>
+    <div class="figs">
+     <div><b>8</b><span>GEM-2 surveys</span></div>
+     <div><b>8</b><span>buoys, one per survey</span></div>
+     <div><b>1.2–2.2 m</b><span>mean GEM-2 thickness per survey</span></div>
+     <div><b>0.23 m</b><span>mean snow at IS14a, the only snow survey so far</span></div>
+    </div>
+   </div>
+   <div>
+    <a class="heroimg" href="data/thickness/F5_thickness.png"><img src="data/thickness/F5_thickness.png" alt="Floe F5: survey courses at three buoys and snow and ice profiles"></a>
+    <p class="mapnote">F5 on 31 Aug 2026: three surveys, one at each buoy. Click to open full size.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Which survey was done at which buoy</h2>
+  <p>Surveys were matched to buoys by distance at survey time. The orange buoy put out at IS18c (OMB_469010) reported for only 3 hours, so it is not part of a floe pair.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Floe</th><th>Station</th><th>Buoy</th><th class="n">Buoy to course</th><th>Time (UTC)</th><th class="n">Track</th><th class="n">GEM-2 thickness</th><th>Snow depth</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>How to read the figures</h2>
+  <div class="cols">
+   <ul style="margin:0;padding-left:20px">
+    <li><b>Top map:</b> the walked courses in a floe-fixed frame, in metres east and north of the floe's first buoy. The drift during surveying is removed. Rotation is not, but it was under about 1° in the 1–3 h of surveying.</li>
+    <li><b>Stars:</b> gold for buoys in a floe pair, orange for a buoy at a station that is not in a pair. A buoy without a survey would still be drawn, labelled "no GEM/Magnaprobe".</li>
+   </ul>
+   <ul style="margin:0;padding-left:20px">
+    <li><b>Middle row:</b> each course close up, coloured by GEM-2 thickness. The red circle is the start; black dots are Magnaprobe points.</li>
+    <li><b>Profiles:</b> snow above 0, GEM-2 thickness below 0, against distance along the track. Thin line: 1-s values; thick line: 15-s running median.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="floes">
+ <div class="wrap">
+  <article class="floe" id="f5">
+   <div class="fhead"><span class="fid">F5</span><h3>IS14 · 31 Aug 2026 · 84.2°N 165.1°W</h3></div>
+   <p>Three surveys, one at each buoy of the triplet. IS14a has Magnaprobe snow depth, matched to the GEM-2 within ±2 s (the two were walked together, about 7 m apart). IS14b is only a 22 m, one-minute GEM-2 track. <a href="index.html#f5">Rotation of F5 →</a></p>
+   <figure><a href="data/thickness/F5_thickness.png"><img src="data/thickness/F5_thickness.png" alt="F5 survey courses, thickness maps and profiles for IS14a, b and c" loading="lazy"></a></figure>
+   <div class="dls"><a class="btn prim" href="data/thickness/F5_thickness.zip" download>F5 data (zip)<small>profiles, snow/ice, figure</small></a><a class="btn" href="data/thickness/F5_thickness.png" download>F5 figure<small>PNG</small></a></div>
+  </article>
+  <article class="floe" id="f6">
+   <div class="fhead"><span class="fid">F6</span><h3>IS17 · 5 Sep 2026 · 84.9°N 150.5°W</h3></div>
+   <p>The thickest ice of the three floes, 2.1–2.2 m on average. IS17b has a flat stretch at about 2.8 m between 120 and 210 m along the track. It may be the GEM-2's upper limit rather than real ice. <a href="index.html#f6">Rotation of F6 →</a></p>
+   <figure><a href="data/thickness/F6_thickness.png"><img src="data/thickness/F6_thickness.png" alt="F6 survey courses, thickness maps and profiles for IS17a and b" loading="lazy"></a></figure>
+   <div class="dls"><a class="btn prim" href="data/thickness/F6_thickness.zip" download>F6 data (zip)<small>profiles, figure</small></a><a class="btn" href="data/thickness/F6_thickness.png" download>F6 figure<small>PNG</small></a></div>
+  </article>
+  <article class="floe" id="f7">
+   <div class="fhead"><span class="fid">F7</span><h3>IS18 · 6 Sep 2026 · 86.1°N 148.8°W</h3></div>
+   <p>IS18a and IS18b were done at the two floe-pair buoys. IS18c was done at a third buoy, OMB_469010, that went silent after 3 hours. The ice there is thinner, 1.23 m on average. <a href="index.html#f7">Rotation of F7 →</a></p>
+   <figure><a href="data/thickness/F7_thickness.png"><img src="data/thickness/F7_thickness.png" alt="F7 survey courses, thickness maps and profiles for IS18a, b and c" loading="lazy"></a></figure>
+   <div class="dls"><a class="btn prim" href="data/thickness/F7_thickness.zip" download>F7 data (zip)<small>profiles, figure</small></a><a class="btn" href="data/thickness/F7_thickness.png" download>F7 figure<small>PNG</small></a></div>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="files" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>Data files</h2>
+  <div class="cols">
+   <div>
+    <p>Each floe zip holds its 1-s GEM-2 profiles, any Magnaprobe snow/ice matches, its figure, the station table and a README.</p>
+    <div class="dls">
+     <a class="btn prim" href="data/thickness/F5-F7_thickness_all.zip" download>All floes (zip)<small>F5–F7, every file</small></a>
+     <a class="btn" href="data/thickness/thickness_stations.csv" download>thickness_stations.csv<small>one row per survey</small></a>
+     <a class="btn" href="data/thickness/README.md" download>README<small>Markdown</small></a>
+    </div>
+    <h3 style="margin-top:22px">Files and columns</h3>
+    <div class="scroll"><table><tbody>
+     <tr><td><code>thickness_stations.csv</code></td><td>Station, floe, buoy, <code>buoy_dist_m</code> (buoy to course centre), <code>at_buoy</code>, start/end, track length, GEM-2 and snow statistics</td></tr>
+     <tr><td><code>&lt;floe&gt;_&lt;station&gt;_gem_profile.csv</code></td><td><code>time</code> (UTC, 1 s), <code>lat</code>, <code>lon</code>, <code>gem_thickness_m</code> (mean of the 10 Hz samples), <code>gem_n</code>, <code>x_floe_m</code>/<code>y_floe_m</code> (floe frame), <code>dist_m</code> (along track), <code>gem_thickness_smooth_m</code> (15-s median)</td></tr>
+     <tr><td><code>&lt;floe&gt;_&lt;station&gt;_snow_ice.csv</code></td><td>One row per Magnaprobe point: <code>snow_depth_m</code>, <code>mag_lat</code>/<code>mag_lon</code>, the time-matched <code>gem_thickness_m</code>, <code>dist_m</code>, floe-frame x/y, and <code>mag_gem_sep_m</code> (GPS distance between the two instruments)</td></tr>
+    </tbody></table></div>
+   </div>
+   <div>
+    <div class="box"><h4>Still to come</h4><ul>
+     <li>Magnaprobe snow depth for IS17 (5 Sep) and IS18 (6 Sep). The files exist but have not been transferred yet.</li>
+     <li>GoPro footage from the stations.</li>
+    </ul></div>
+    <div class="box"><h4>Keep in mind</h4><ul>
+     <li>GEM-2 thickness is the f30030Hz_hcp_q channel, as in the on-board processing. Whether it is ice only or snow + ice still needs to be confirmed; the profiles plot it below the surface, under the snow.</li>
+     <li>Values near 2.8–3.0 m may be the instrument's upper limit (see IS17b).</li>
+     <li>The buoy position before its first on-ice fix is extrapolated from the following 3 hours of drift. That is why IS14b plots 60 m from OMB_808240, which first reported 40 min after the survey.</li>
+    </ul></div>
+    <h3>Sources</h3>
+    <p>GEM-2 and Magnaprobe data collected on the Canada–Sweden Arctic Ocean 2026 expedition (Oden) and processed on board by Chimira Andres (University of Victoria). Pairing with buoys, floe-frame courses and profiles: <code>build_thickness_set.py</code> in <code>personal/moa/floe_rotation/</code>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Floe rotation sets · <a href="index.html">back to the floe catalogue</a> · thickness from GEM-2, snow depth from Magnaprobe, times in UTC.</div></footer>
+
+<script>
+{
+const R = [
+ ["F5","IS14a","2026_09_ODN_ArctSum_01",16,"09:39–09:56",653,"1.76 ± 0.26 m","0.23 ± 0.06 m (n=160)"],
+ ["F5","IS14b","OMB_808240",249,"10:47–10:48",22,"2.20 ± 0.18 m","not measured"],
+ ["F5","IS14c","OMB_294260",109,"11:14–11:27",477,"2.02 ± 0.35 m","not measured"],
+ ["F6","IS17a","SIMB3_841360",65,"11:48–12:41",1799,"2.19 ± 0.47 m","file not yet transferred"],
+ ["F6","IS17b","2026_09_ODN_ArctSum_02",26,"13:38–13:44",261,"2.09 ± 0.54 m","file not yet transferred"],
+ ["F7","IS18a","2026_09_ODN_ArctSum_03",22,"14:30–14:53",762,"1.71 ± 0.45 m","file not yet transferred"],
+ ["F7","IS18b","OMB_298280",29,"15:40–15:49",350,"1.66 ± 0.36 m","file not yet transferred"],
+ ["F7","IS18c","OMB_469010",48,"16:25–16:39",563,"1.23 ± 0.57 m","file not yet transferred"]];
+const NP = new Set(["OMB_469010"]);
+let prev = "";
+document.getElementById("rows").innerHTML = R.map(r => {
+ const f = prev && r[0] !== prev; prev = r[0];
+ return `<tr class="${f ? "f" : ""}"><td><a href="#${r[0].toLowerCase()}">${r[0]}</a></td><td><b>${r[1]}</b></td><td class="${NP.has(r[2]) ? "np" : ""}">${r[2]}${NP.has(r[2]) ? " (not in a pair)" : ""}</td><td class="n">${r[3]} m</td><td>${r[4]}</td><td class="n">${r[5]} m</td><td class="n">${r[6]}</td><td>${r[7]}</td></tr>`;
+}).join("");
+}
+</script>
+</body>
+</html>

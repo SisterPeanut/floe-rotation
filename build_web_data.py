@@ -22,8 +22,8 @@ to3413 = Transformer.from_crs("EPSG:4326", "EPSG:3413", always_xy=True)
 
 # hand-written context per floe (what the catalogue numbers cannot say)
 EXP = "Canada–Sweden Arctic Ocean 2026 expedition (icebreaker Oden)"
-EXP_NOTE = ("Deployed during the Canada–Sweden Arctic Ocean 2026 expedition. Ice thickness measurements and "
-            "GoPro footage were collected on this floe; links will be added here.")
+EXP_NOTE = ("Deployed during the Canada–Sweden Arctic Ocean 2026 expedition. Ice thickness (GEM-2) and snow depth "
+            "(Magnaprobe) were measured around the buoys; GoPro footage links will be added here.")
 ASK_NOTE = "No thickness or photos yet. We will ask the deploying group for ice thickness, floe size and photos."
 INFO = {
     "F1": dict(region="Fram Strait", group="CIRFA (UiT)", quality="high",
