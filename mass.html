@@ -130,7 +130,7 @@ footer a{color:#fff}
 <section class="band" style="background:var(--zone)">
  <div class="wrap">
   <h2>Each floe</h2>
-  <p>GEM-2 tracks placed on the satellite outline: offsets from the reference buoy, rotated by the buoy pair's turn between survey and image. Left: survey tracks; right: fitted thickness gradient, with the centroid (+) and the gradient centre of mass (×). Red circles: buoys.</p>
+  <p>GEM-2 tracks placed on the satellite outline: offsets from the reference buoy, turned by the buoy pair's rotation between survey and image (<a href="index.html#com">the same floe rotation, see Rotation &amp; centre</a>). Left: survey tracks; right: fitted thickness gradient, with the centroid (+) and the gradient centre of mass (×). Red circles: buoys.</p>
   <article class="floe" id="f5">
    <div class="fhead"><span class="fid">F5</span><h3 id="f5h"></h3></div>
    <p>Sentinel-1, 31 Aug 18:50. Three survey sites near the floe edge, one at each buoy. Snow only at IS14a. <a href="thickness.html#f5">Thickness surveys on F5 →</a> · <a href="index.html#f5">Rotation of F5 →</a></p>
@@ -186,7 +186,7 @@ footer a{color:#fff}
    <ol start="4" style="margin:0;padding-left:20px">
     <li><b>Mass</b> = area × (ρ<sub>ice</sub> h<sub>ice</sub> + mean of ρ<sub>snow</sub> h<sub>snow</sub>), ρ<sub>ice</sub> ~ N(900, 15) kg/m³.</li>
     <li><b>Uncertainty:</b> 4000 bootstrap draws: stations resampled with replacement, 60-sample (snow: 10-point) blocks within each station, area and densities drawn from their ranges.</li>
-    <li><b>Centre of mass and moment of inertia:</b> for uniform thickness the centre of mass is the area centroid; I = Σ ρ h r² dA about it (ice only).</li>
+    <li><b>Centre of mass and moment of inertia:</b> for uniform thickness the centre of mass is the area centroid of the outline (not the buoy centre in the rotation files, which is 150–720 m away); I = Σ ρ h r² dA about it (ice only).</li>
     <li><b>Not included:</b> ridges the walks avoided (GEM-2 also underestimates ridges, so the mass is more likely low than high) and melt-pond water.</li>
    </ol>
   </div>
