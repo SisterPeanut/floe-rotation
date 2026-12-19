@@ -1,0 +1,9 @@
+# IS17a (F6, 2026-09-05) snow pit density, DIGITISED from the cruise-report figure IS17_core_snowpit_cruise_report.png
+# (reading error about +-3 kg/m3, +-0.2 cm). Five 3-cm samples; depth = sample centre below the snow surface.
+# Layer label in the figure: fine-grained (at 7.5 cm). Bulk density (equal-thickness layers) = 268 kg/m3.
+depth_cm,density_kg_m3
+1.5,363
+4.5,303
+7.5,245
+10.5,133
+13.5,298

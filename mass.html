@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass of floes F5–F7</title>
+<meta name="claude:search" content="Mass, centre of mass and moment of inertia of three buoy-tracked sea-ice floes F5-F7 from hand-corrected Sentinel-1 outlines, GEM-2 ice thickness, Magnaprobe snow depth and the IS17a snow pit density. Part of the floe rotation sets website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08141b);--ink:light-dark(#0d1b22,#e8f0f3);--mute:light-dark(#4a5c66,#9fb3bd);
+--line:light-dark(#d5e0e5,#1f3440);--zone:light-dark(#eef4f6,#0f2029);
+--sea:#0b2e3f;--sea2:#123f55;--ice:#f3f8fa;--red:#d7262e;--redt:light-dark(#b31c23,#ff6b70);--orange:light-dark(#b35a00,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+p{max-width:72ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:.92em}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;flex-direction:column;justify-content:center;text-decoration:none}
+.btn:hover{border-color:var(--redt)}
+.btn small{font-weight:400;font-size:13px;color:var(--mute)}
+.prim{background:var(--red);border-color:var(--red);color:#fff}.prim small{color:#ffe1e2}
+.prim:hover{background:#b31c23}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dls{display:flex;flex-wrap:wrap;gap:8px}
+
+#top{background:var(--sea);color:var(--ice);padding-top:14px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;margin-bottom:clamp(20px,3vw,36px);font-size:15px}
+nav b{font-family:"Inter Tight";font-size:17px;margin-right:auto}
+nav a{color:#c9dde5;text-decoration:none;padding:10px 0}
+nav a:hover,nav a[aria-current]{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:18px;color:#c9dde5;max-width:56ch;margin:16px 0 24px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2b5468}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid #2b5468}
+.figs b{display:block;font:700 clamp(30px,4vw,42px)/1 "Inter Tight";color:#fff}
+.figs span{font-size:14px;color:#a9c3ce}
+.heroimg{background:#fff;border-radius:10px;padding:6px;display:block}
+.heroimg img{width:100%;height:auto;display:block;border-radius:6px}
+.mapnote{font-size:13px;color:#a9c3ce;margin-top:8px}
+
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:10px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.f td{border-top:2px solid var(--ink)}
+.np{color:var(--orange);font-weight:600}
+.floe{border-top:2px solid var(--ink);padding:26px 0 34px}
+.fhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:10px}
+.fid{font:700 44px/1 "Inter Tight";color:var(--redt)}
+figure{margin:16px 0;background:#fff;border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;display:block}
+.box{background:var(--zone);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.box h4{margin:0 0 4px;font:600 15px Inter}
+.box ul{margin:4px 0 0;padding-left:18px}.box li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+footer{background:var(--sea);color:#a9c3ce;font-size:14px}
+.subnav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.subnav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.subnav span{font-size:13px;color:var(--mute);margin-right:4px}
+.subnav a{font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);min-height:36px;display:inline-flex;align-items:center}
+.subnav a:hover{border-color:var(--redt)}
+.subnav a.new{background:var(--red);border-color:var(--red);color:#fff}
+.subnav a.out{margin-left:auto}
+.core{border:2px solid var(--redt);border-radius:12px;padding:18px clamp(14px,2vw,22px);margin-top:22px}
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.04em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:4px;padding:2px 7px;vertical-align:3px;margin-left:6px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--zone);border-radius:8px;padding:10px 12px}
+.kv b{display:block;font:700 24px/1.1 "Inter Tight"}
+.kv span{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.subnav a.out{margin-left:0}}
+footer a{color:#fff}
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<style>
+.bars{display:grid;gap:14px;margin-top:8px}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 12em;gap:12px;align-items:center}
+.bar .n{font:700 20px "Inter Tight"}
+.track{position:relative;height:30px;background:var(--zone);border-radius:6px}
+.fill{position:absolute;top:0;bottom:0;left:0;display:flex;border-radius:6px;overflow:hidden}
+.fill i{display:block;height:100%}
+.ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.ci::before,.ci::after{content:"";position:absolute;top:-6px;width:2px;height:14px;background:var(--ink)}
+.ci::before{left:0}.ci::after{right:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:16px 0;max-width:85ch}
+.figs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2b5468}
+.figs3 div{padding:14px 12px 14px 0;border-bottom:1px solid #2b5468}
+.figs3 b{display:block;font:700 clamp(30px,4vw,42px)/1 "Inter Tight";color:#fff}
+.figs3 span{font-size:14px;color:#a9c3ce}
+@media(max-width:700px){.bar{grid-template-columns:2.5em minmax(0,1fr)}.bar .val{grid-column:2}.figs3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header id="top" class="band">
+ <div class="wrap">
+  <nav><b>Floe rotation sets</b><a href="index.html#floes">Floes</a><a href="index.html#method">Method</a><a href="thickness.html">Thickness</a><a href="mass.html" aria-current="page">Mass</a><a href="satellite.html">Satellite</a><a href="#files">Data</a></nav>
+  <h1>F5 weighs about 23 Mt, F7 8 Mt and F6 1.9 Mt</h1>
+  <p class="lead" style="max-width:72ch">Floe area from the hand-corrected Sentinel-1 outlines × the mean GEM-2 ice thickness of the surveys on each floe, plus the Magnaprobe snow of each station, weighted with the measured snow density at IS17a. 1 Mt = 10⁹ kg.</p>
+  <div class="figs3" id="kpis"></div>
+ </div>
+</header>
+
+<div class="subnav" aria-label="On this page"><div class="wrap"><span>On this page:</span><a href="#results">Results</a><a href="#f5">F5</a><a href="#f6">F6</a><a href="#f7">F7</a><a class="new" href="#snow">Snow &amp; density</a><a href="#gradient">Uniform vs gradient</a><a href="#icesat2">ICESat-2</a><a href="#method">Method</a><a href="#files">Data files</a><a class="out" href="thickness.html">← Thickness surveys</a></div></div>
+
+<section class="band" id="results">
+ <div class="wrap">
+  <h2>Mass of each floe</h2>
+  <p>Median of 4000 bootstrap draws; the whisker is the 5–95 % range.</p>
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i style="background:#2b7fa6"></i>ice</span><span><i style="background:#8aa9b8"></i>snow</span><span><i style="background:var(--ink);height:2px;vertical-align:4px"></i>5–95 % range</span></div>
+  <div class="scroll" style="margin-top:22px"><table class="stack" id="tmass"></table></div>
+  <p class="note"><b>If GEM-2 measures snow + ice</b> (the sled rides on the snow), the ice is thinner by the snow depth and the totals become <b>F5 20.2 Mt</b> (16.5–24.1), <b>F6 1.60 Mt</b> (1.27–1.93) and <b>F7 6.79 Mt</b> (5.49–7.86), 11–14 % lower. Which case applies is still to be confirmed with Chimira Andres.</p>
+ </div>
+</section>
+
+<section class="band" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>Each floe</h2>
+  <p>GEM-2 tracks placed on the satellite outline: offsets from the reference buoy, rotated by the buoy pair's turn between survey and image. Left: survey tracks; right: fitted thickness gradient, with the centroid (+) and the gradient centre of mass (×). Red circles: buoys.</p>
+  <article class="floe" id="f5">
+   <div class="fhead"><span class="fid">F5</span><h3 id="f5h"></h3></div>
+   <p>Sentinel-1, 31 Aug 18:50. Three survey sites near the floe edge, one at each buoy. Snow only at IS14a. <a href="thickness.html#f5">Thickness surveys on F5 →</a> · <a href="index.html#f5">Rotation of F5 →</a></p>
+   <figure><a href="data/mass/F5_mass_map.png"><img src="data/mass/F5_mass_map.png" alt="F5 floe outline with the three GEM-2 survey tracks and the fitted thickness gradient" loading="lazy"></a></figure>
+  </article>
+  <article class="floe" id="f6">
+   <div class="fhead"><span class="fid">F6</span><h3 id="f6h"></h3></div>
+   <p>Sentinel-1, 5 Sep 18:58. The long IS17a survey covers much of this small floe. IS17a's snow uses the measured snow-pit density (<a href="#snow">below</a>). <a href="thickness.html#f6">Thickness surveys on F6 →</a> · <a href="thickness.html#is17a-core">IS17a snow pit &amp; ice core →</a> · <a href="index.html#f6">Rotation of F6 →</a></p>
+   <figure><a href="data/mass/F6_mass_map.png"><img src="data/mass/F6_mass_map.png" alt="F6 floe outline with the IS17a and IS17b survey tracks and the fitted thickness gradient" loading="lazy"></a></figure>
+  </article>
+  <article class="floe" id="f7">
+   <div class="fhead"><span class="fid">F7</span><h3 id="f7h"></h3></div>
+   <p>Sentinel-1, 7 Sep 18:41. IS18c (at OMB_469010) lies on the same floe, in its north-west corner, on thinner ice with less snow. <a href="thickness.html#f7">Thickness surveys on F7 →</a> · <a href="index.html#f7">Rotation of F7 →</a></p>
+   <figure><a href="data/mass/F7_mass_map.png"><img src="data/mass/F7_mass_map.png" alt="F7 floe outline with the IS18a, IS18b and IS18c survey tracks and the fitted thickness gradient" loading="lazy"></a></figure>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="snow">
+ <div class="wrap">
+  <h2>Snow depth and density per station</h2>
+  <p>Snow load = depth × density, per station, then averaged over the stations on the floe. Density is the measured snow-pit value where there is one (IS17a only), otherwise 330 ± 40 kg/m³, a typical late-summer value.</p>
+  <div class="scroll"><table class="stack" id="tsnow"></table></div>
+  <p style="margin-top:12px"><a class="btn prim" href="thickness.html#is17a-core">IS17a snow pit and ice core →<small>figure and digitised data on the thickness page</small></a></p>
+ </div>
+</section>
+
+<section class="band" id="gradient" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>Uniform thickness vs a linear gradient</h2>
+  <p>A plane h = a + b·x + c·y fitted to all survey samples, each station weighted equally, evaluated over the outline (clipped to the 5–95 % range of the samples). Ranges from 500 bootstrap fits. The gradient is weak (0.16–0.23 m per km) and changes the mass by 0–3 %, so uniform thickness is the main estimate. With 2–3 survey sites, mostly at the edges, the fit is poorly constrained; it bounds how far the centre of mass could move (up to ~180 m on F5, ~450 m on F7).</p>
+  <div class="scroll"><table class="stack" id="tgrad"></table></div>
+ </div>
+</section>
+
+<section class="band" id="icesat2">
+ <div class="wrap">
+  <h2>ICESat-2: no data on the floes</h2>
+  <p>9 ATL10 freeboard passes had a floe inside the catalogue footprint. On five the beams came within 0.5–4 km of a floe but returned nothing valid for 130–290 km around it, most likely cloud. The other four passed 17–170 km away. The nearest valid freeboard, 9–20 km from F6 on 14 Sep, was 0.23 m; it converts to 0.65–1.9 m of ice depending on the snow assumed, so it cannot check the GEM-2 values.</p>
+  <div class="scroll"><table class="stack" id="tis"></table></div>
+ </div>
+</section>
+
+<section class="band" id="method" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>Method</h2>
+  <div class="cols">
+   <ol style="margin:0;padding-left:20px">
+    <li><b>Area:</b> the buoy floe on the hand-corrected Sentinel-1 tiles (20 m pixels; <a href="satellite.html">satellite page</a>): F5 on 31 Aug and 5 Sep, F6 on 5 and 6 Sep, F7 on 7 Sep. Mean of the tiles; uncertainty the larger of the day-to-day spread and one pixel along the perimeter.</li>
+    <li><b>Ice thickness:</b> GEM-2 surveys at the buoys, averaged per station, then over stations with equal weight (1 Hz samples along a walk are strongly correlated). All stations lie on their floe outline (≥ 68 % of samples inside).</li>
+    <li><b>Snow:</b> Magnaprobe points per station (readings ≥ 1 m, the full probe length, dropped), × station density, averaged over stations.</li>
+   </ol>
+   <ol start="4" style="margin:0;padding-left:20px">
+    <li><b>Mass</b> = area × (ρ<sub>ice</sub> h<sub>ice</sub> + mean of ρ<sub>snow</sub> h<sub>snow</sub>), ρ<sub>ice</sub> ~ N(900, 15) kg/m³.</li>
+    <li><b>Uncertainty:</b> 4000 bootstrap draws: stations resampled with replacement, 60-sample (snow: 10-point) blocks within each station, area and densities drawn from their ranges.</li>
+    <li><b>Centre of mass and moment of inertia:</b> for uniform thickness the centre of mass is the area centroid; I = Σ ρ h r² dA about it (ice only).</li>
+    <li><b>Not included:</b> ridges the walks avoided (GEM-2 also underestimates ridges, so the mass is more likely low than high) and melt-pond water.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="files">
+ <div class="wrap">
+  <h2>Data files</h2>
+  <div class="dls">
+   <a class="btn prim" href="data/mass/F5-F7_mass_all.zip" download>Everything (zip)<small>tables and maps</small></a>
+   <a class="btn" href="data/mass/floe_mass.csv" download>floe_mass.csv<small>one row per floe</small></a>
+   <a class="btn" href="data/mass/stations_on_floe.csv" download>stations_on_floe.csv<small>stations, snow, share on the outline</small></a>
+   <a class="btn" href="data/mass/icesat2_check.csv" download>icesat2_check.csv<small>overpass check</small></a>
+  </div>
+  <p style="margin-top:14px;font-size:14px;color:var(--mute)">Computed by <code>mass/floe_mass.py</code> in <code>personal/moa/floe_rotation/</code>; ICESat-2 by <code>mass/icesat2_overpasses.py</code> and <code>mass/icesat2_nearby.py</code>.</p>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Floe rotation sets · <a href="index.html">back to the floe catalogue</a> · GEM-2, Magnaprobe, snow pit and ice core data: Chimira Andres (UVic) · contains modified Copernicus Sentinel data 2026</div></footer>
+
+<script>
+{
+const M = [
+ {f:"F5", st:"IS14 · 31 Aug 2026", area:12.18, asd:1.2, ice:1.99, ici:[1.81,2.17], snow:0.227, mi:[21.77,17.82,25.89], ms:[0.903,0.691,1.158], mt:[22.68,18.61,26.92], I:"3.8 × 10¹⁶", rg:1362, g:0.158, gr:[1.033,0.883,1.224], cs:[68,24,184], ir:1.029},
+ {f:"F6", st:"IS17 · 5 Sep 2026", area:0.92, asd:0.10, ice:2.14, ici:[1.94,2.31], snow:0.325, mi:[1.78,1.42,2.14], ms:[0.089,0.063,0.121], mt:[1.87,1.50,2.25], I:"3.0 × 10¹⁴", rg:402, g:0.225, gr:[1.010,0.923,1.133], cs:[8,12,84], ir:1.010},
+ {f:"F7", st:"IS18 · 6 Sep 2026", area:5.37, asd:0.22, ice:1.53, ici:[1.29,1.73], snow:0.223, mi:[7.48,6.14,8.56], ms:[0.394,0.282,0.520], mt:[7.87,6.54,8.99], I:"6.8 × 10¹⁵", rg:954, g:0.207, gr:[1.002,0.373,1.341], cs:[77,45,451], ir:0.996}];
+const SN = [
+ ["F5","IS14a",163,0.227,"330 (default)"],["F5","IS14b",0,null,"—"],["F5","IS14c",0,null,"—"],
+ ["F6","IS17a",296,0.310,"268 (measured)"],["F6","IS17b",61,0.341,"330 (default)"],
+ ["F7","IS18a",158,0.281,"330 (default)"],["F7","IS18b",86,0.225,"330 (default)"],["F7","IS18c",137,0.164,"330 (default)"]];
+const IS = [["F5","1 Sep 07:45","1.0 km","none: 217 km data gap"],["F5","5 Sep 07:37","17 km","track missed"],["F5","9 Sep 21:38","3.6 km","none: 290 km data gap"],["F6","6 Sep 21:20","0.5 km","none: nearest segment 630 m off, invalid"],["F6","9 Sep 05:53","1.1 km","none: 130 km data gap"],["F6","12 Sep 20:20","44 km","track missed"],["F6","14 Sep 05:19","1.3 km","none: 152 km data gap"],["F7","11 Sep 05:04","88 km","track missed"],["F7","15 Sep 20:38","168 km","track missed"]];
+const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+document.getElementById("kpis").innerHTML = M.map(m => `<div><b>${m.mt[0] >= 10 ? f1(m.mt[0]) : f2(m.mt[0])} Mt</b><span><a href="#${m.f.toLowerCase()}" style="color:#fff">${m.f}</a> · ${f1(m.area)} km² · ice ${f2(m.ice)} m · snow ${f2(m.snow)} m</span></div>`).join("");
+for (const m of M) document.getElementById(m.f.toLowerCase() + "h").textContent = `${m.st} · ${f2(m.mt[0])} Mt (${f2(m.mt[1])}–${f2(m.mt[2])})`;
+const max = 28;
+document.getElementById("bars").innerHTML = M.map(m => {
+  const i = m.mi[0] / max * 100, s = m.ms[0] / max * 100;
+  return `<div class="bar"><a class="n" href="#${m.f.toLowerCase()}">${m.f}</a><div class="track"><div class="fill" style="width:${i + s}%"><i style="width:${i / (i + s) * 100}%;background:#2b7fa6"></i><i style="flex:1;background:#8aa9b8"></i></div><div class="ci" style="left:${m.mt[1] / max * 100}%;width:${(m.mt[2] - m.mt[1]) / max * 100}%"></div></div><span class="val"><b>${f2(m.mt[0])} Mt</b> (${f2(m.mt[1])}–${f2(m.mt[2])})</span></div>`;
+}).join("");
+document.getElementById("tmass").innerHTML = `<thead><tr><th>Floe</th><th class="n">Area km²</th><th class="n">Ice thickness m</th><th class="n">Snow depth m</th><th class="n">Ice mass Mt</th><th class="n">Snow mass Mt</th><th class="n">Total Mt</th></tr></thead><tbody>` +
+  M.map(m => `<tr><td><a href="#${m.f.toLowerCase()}"><b>${m.f}</b></a></td><td class="n">${f2(m.area)} ± ${f2(m.asd)}</td><td class="n">${f2(m.ice)} (${f2(m.ici[0])}–${f2(m.ici[1])})</td><td class="n">${f2(m.snow)}</td><td class="n">${f2(m.mi[0])} (${f2(m.mi[1])}–${f2(m.mi[2])})</td><td class="n">${f2(m.ms[0])} (${f2(m.ms[1])}–${f2(m.ms[2])})</td><td class="n"><b>${f2(m.mt[0])}</b> (${f2(m.mt[1])}–${f2(m.mt[2])})</td></tr>`).join("") + "</tbody>";
+let pf = "";
+document.getElementById("tsnow").innerHTML = `<thead><tr><th>Floe</th><th>Station</th><th class="n">Magnaprobe points</th><th class="n">Mean snow m</th><th>Density kg/m³</th><th>Details</th></tr></thead><tbody>` +
+  SN.map(r => { const b = pf && pf !== r[0]; pf = r[0]; return `<tr class="${b ? "f" : ""}"><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="n">${r[2] || "no snow survey"}</td><td class="n">${r[3] == null ? "—" : f2(r[3])}</td><td>${r[4].includes("measured") ? `<b>${r[4]}</b>` : r[4]}</td><td>${r[1] === "IS17a" ? `<a href="thickness.html#is17a-core">snow pit + ice core →</a>` : `<a href="thickness.html#${r[0].toLowerCase()}">survey →</a>`}</td></tr>`; }).join("") + "</tbody>";
+document.getElementById("tgrad").innerHTML = `<thead><tr><th>Floe</th><th class="n">Gradient m/km</th><th class="n">Mass with gradient ÷ uniform</th><th class="n">Centre-of-mass shift m</th><th class="n">Moment of inertia kg m²</th><th class="n">Radius of gyration m</th><th class="n">I gradient ÷ uniform</th></tr></thead><tbody>` +
+  M.map(m => `<tr><td><b>${m.f}</b></td><td class="n">${m.g.toFixed(2)}</td><td class="n">${m.gr[0].toFixed(2)} (${m.gr[1].toFixed(2)}–${m.gr[2].toFixed(2)})</td><td class="n">${m.cs[0]} (${m.cs[1]}–${m.cs[2]})</td><td class="n">${m.I}</td><td class="n">${m.rg}</td><td class="n">${m.ir.toFixed(2)}</td></tr>`).join("") + "</tbody>";
+document.getElementById("tis").innerHTML = `<thead><tr><th>Floe</th><th>Pass (UTC)</th><th>Closest beam</th><th>Data on the floe</th></tr></thead><tbody>` + IS.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("") + "</tbody>";
+}
+</script>
+</body>
+</html>

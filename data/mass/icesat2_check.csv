@@ -1,0 +1,15 @@
+# ICESat-2 check of floes F5-F7, 2026-12-19. Candidates from mass/icesat2_overpasses.py (CMR footprints), data downloaded
+# to mass/icesat2/ with the Earthdata token. closest_track_km: ground track (line through the ATL10 freeboard, lead and
+# reference-surface points of each beam) to the floe's reference buoy at pass time, best beam; data_gap_km: length of the
+# gap without any ATL10 output around that point; atl07_valid_on_floe: ATL07 sea-ice segments with a valid height on the
+# hand-corrected floe outline (beams placed in the floe frame as in floe_mass.py). Result: no ICESat-2 data on any floe.
+floe,pass_utc,atl10_granule,closest_track_km,data_gap_km,atl07_checked,atl07_segments_within_5km,atl07_valid_on_floe,note
+F5,2026-09-01 07:45,ATL10-01_20260901072221_12113201_007_01,1.0,217,yes,7,0,no valid heights near the floe (cloud)
+F5,2026-09-05 07:37,ATL10-01_20260905071359_12723201_007_01,17,404,no,,,track passed 17+ km away
+F5,2026-09-09 21:38,ATL10-01_20260909211417_13423201_007_01,3.6,290,no,,,no data within 290 km gap (cloud)
+F6,2026-09-06 21:20,ATL10-01_20260906205659_12963201_007_01,0.5,130,yes,5,0,closest invalid segment 630 m from the floe (cloud)
+F6,2026-09-09 05:53,ATL10-01_20260909053123_13323201_007_01,1.1,130,yes,0,0,no data near the floe (cloud)
+F6,2026-09-12 20:20,ATL10-01_20260912195721_13873201_007_01,44,505,no,,,track passed 44 km away
+F6,2026-09-14 05:19,ATL10-01_20260914045729_00213301_007_01,1.3,152,yes,2,0,no valid heights near the floe (cloud)
+F7,2026-09-11 05:04,ATL10-01_20260911044000_13623201_007_01,88,1,no,,,track passed 88 km away (coarse CMR footprint)
+F7,2026-09-15 20:38,ATL10-01_20260915201444_00463301_007_01,168,904,no,,,track passed 168 km away
