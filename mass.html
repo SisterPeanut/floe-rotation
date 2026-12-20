@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mass of floes F5–F7</title>
-<meta name="claude:search" content="Mass, centre of mass and moment of inertia of three buoy-tracked sea-ice floes F5-F7 from hand-corrected Sentinel-1 outlines, GEM-2 ice thickness, Magnaprobe snow depth and the IS17a snow pit density. Part of the floe rotation sets website.">
+<meta name="claude:search" content="Mass and moment of inertia of three buoy-tracked sea-ice floes F5-F7 from hand-corrected Sentinel-1 outlines, GEM-2 ice thickness, Magnaprobe snow depth and the IS17a snow pit density. Part of the floe rotation sets website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ footer a{color:#fff}
  </div>
 </header>
 
-<div class="subnav" aria-label="On this page"><div class="wrap"><span>On this page:</span><a href="#results">Results</a><a href="#f5">F5</a><a href="#f6">F6</a><a href="#f7">F7</a><a class="new" href="#snow">Snow &amp; density</a><a href="#gradient">Uniform vs gradient</a><a href="#icesat2">ICESat-2</a><a href="#method">Method</a><a href="#files">Data files</a><a class="out" href="thickness.html">← Thickness surveys</a></div></div>
+<div class="subnav" aria-label="On this page"><div class="wrap"><span>On this page:</span><a href="#results">Results</a><a href="#f5">F5</a><a href="#f6">F6</a><a href="#f7">F7</a><a class="new" href="#snow">Snow &amp; density</a><a href="#gradient">Uniform vs gradient</a><a href="#icesat2">ICESat-2</a><a href="#method">Method</a><a href="#files">Data files</a><a class="new" href="#shape">Shape &amp; position downloads</a><a class="out" href="thickness.html">← Thickness surveys</a></div></div>
 
 <section class="band" id="results">
  <div class="wrap">
@@ -130,7 +130,7 @@ footer a{color:#fff}
 <section class="band" style="background:var(--zone)">
  <div class="wrap">
   <h2>Each floe</h2>
-  <p>GEM-2 tracks placed on the satellite outline: offsets from the reference buoy, turned by the buoy pair's rotation between survey and image (<a href="index.html#com">the same floe rotation, see Rotation &amp; centre</a>). Left: survey tracks; right: fitted thickness gradient, with the centroid (+) and the gradient centre of mass (×). Red circles: buoys.</p>
+  <p>GEM-2 tracks placed on the satellite outline: offsets from the reference buoy, turned by the buoy pair's rotation between survey and image. Left: survey tracks; right: fitted thickness gradient. Red circles: buoys.</p>
   <article class="floe" id="f5">
    <div class="fhead"><span class="fid">F5</span><h3 id="f5h"></h3></div>
    <p>Sentinel-1, 31 Aug 18:50. Three survey sites near the floe edge, one at each buoy. Snow only at IS14a. <a href="thickness.html#f5">Thickness surveys on F5 →</a> · <a href="index.html#f5">Rotation of F5 →</a></p>
@@ -161,7 +161,7 @@ footer a{color:#fff}
 <section class="band" id="gradient" style="background:var(--zone)">
  <div class="wrap">
   <h2>Uniform thickness vs a linear gradient</h2>
-  <p>A plane h = a + b·x + c·y fitted to all survey samples, each station weighted equally, evaluated over the outline (clipped to the 5–95 % range of the samples). Ranges from 500 bootstrap fits. The gradient is weak (0.16–0.23 m per km) and changes the mass by 0–3 %, so uniform thickness is the main estimate. With 2–3 survey sites, mostly at the edges, the fit is poorly constrained; it bounds how far the centre of mass could move (up to ~180 m on F5, ~450 m on F7).</p>
+  <p>A plane h = a + b·x + c·y fitted to all survey samples, each station weighted equally, evaluated over the outline (clipped to the 5–95 % range of the samples). Ranges from 500 bootstrap fits. The gradient is weak (0.16–0.23 m per km) and changes the mass by 0–3 %, so uniform thickness is the main estimate. With 2–3 survey sites, mostly at the edges, the fit is poorly constrained.</p>
   <div class="scroll"><table class="stack" id="tgrad"></table></div>
  </div>
 </section>
@@ -186,7 +186,7 @@ footer a{color:#fff}
    <ol start="4" style="margin:0;padding-left:20px">
     <li><b>Mass</b> = area × (ρ<sub>ice</sub> h<sub>ice</sub> + mean of ρ<sub>snow</sub> h<sub>snow</sub>), ρ<sub>ice</sub> ~ N(900, 15) kg/m³.</li>
     <li><b>Uncertainty:</b> 4000 bootstrap draws: stations resampled with replacement, 60-sample (snow: 10-point) blocks within each station, area and densities drawn from their ranges.</li>
-    <li><b>Centre of mass and moment of inertia:</b> for uniform thickness the centre of mass is the area centroid of the outline (not the buoy centre in the rotation files, which is 150–720 m away); I = Σ ρ h r² dA about it (ice only).</li>
+    <li><b>Moment of inertia:</b> I = Σ ρ h r² dA about the area centroid of the outline (ice only).</li>
     <li><b>Not included:</b> ridges the walks avoided (GEM-2 also underestimates ridges, so the mass is more likely low than high) and melt-pond water.</li>
    </ol>
   </div>
@@ -196,8 +196,18 @@ footer a{color:#fff}
 <section class="band" id="files">
  <div class="wrap">
   <h2>Data files</h2>
+  <p id="shape"><b>The floe shape and the centre-of-mass position, for uniform thickness and for the thickness gradient, can be downloaded here</b>: one GeoJSON per satellite image (outline, both positions and the buoys) and one table with the positions in lat/lon and relative to each buoy.</p>
+  <div class="dls" style="margin-bottom:12px">
+   <a class="btn prim" href="data/mass/F5-F7_shape_and_com.zip" download>Floe shape + centre-of-mass position (zip)<small>5 GeoJSON, table, README</small></a>
+   <a class="btn" href="data/mass/shape_and_com/centre_of_mass.csv" download>centre_of_mass.csv<small>uniform and gradient, per image</small></a>
+   <a class="btn" href="data/mass/shape_and_com/F5_S1_20260831T1850_shape_and_com.geojson" download>F5 31 Aug<small>GeoJSON</small></a>
+   <a class="btn" href="data/mass/shape_and_com/F5_S1_20260905T1858_shape_and_com.geojson" download>F5 5 Sep<small>GeoJSON</small></a>
+   <a class="btn" href="data/mass/shape_and_com/F6_S1_20260905T1858_shape_and_com.geojson" download>F6 5 Sep<small>GeoJSON</small></a>
+   <a class="btn" href="data/mass/shape_and_com/F6_S1_20260906T1800_shape_and_com.geojson" download>F6 6 Sep<small>GeoJSON</small></a>
+   <a class="btn" href="data/mass/shape_and_com/F7_S1_20260907T1841_shape_and_com.geojson" download>F7 7 Sep<small>GeoJSON</small></a>
+  </div>
   <div class="dls">
-   <a class="btn prim" href="data/mass/F5-F7_mass_all.zip" download>Everything (zip)<small>tables and maps</small></a>
+   <a class="btn prim" href="data/mass/F5-F7_mass_all.zip" download>Everything (zip)<small>tables, maps, shapes</small></a>
    <a class="btn" href="data/mass/floe_mass.csv" download>floe_mass.csv<small>one row per floe</small></a>
    <a class="btn" href="data/mass/stations_on_floe.csv" download>stations_on_floe.csv<small>stations, snow, share on the outline</small></a>
    <a class="btn" href="data/mass/icesat2_check.csv" download>icesat2_check.csv<small>overpass check</small></a>
@@ -232,8 +242,8 @@ document.getElementById("tmass").innerHTML = `<thead><tr><th>Floe</th><th class=
 let pf = "";
 document.getElementById("tsnow").innerHTML = `<thead><tr><th>Floe</th><th>Station</th><th class="n">Magnaprobe points</th><th class="n">Mean snow m</th><th>Density kg/m³</th><th>Details</th></tr></thead><tbody>` +
   SN.map(r => { const b = pf && pf !== r[0]; pf = r[0]; return `<tr class="${b ? "f" : ""}"><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="n">${r[2] || "no snow survey"}</td><td class="n">${r[3] == null ? "—" : f2(r[3])}</td><td>${r[4].includes("measured") ? `<b>${r[4]}</b>` : r[4]}</td><td>${r[1] === "IS17a" ? `<a href="thickness.html#is17a-core">snow pit + ice core →</a>` : `<a href="thickness.html#${r[0].toLowerCase()}">survey →</a>`}</td></tr>`; }).join("") + "</tbody>";
-document.getElementById("tgrad").innerHTML = `<thead><tr><th>Floe</th><th class="n">Gradient m/km</th><th class="n">Mass with gradient ÷ uniform</th><th class="n">Centre-of-mass shift m</th><th class="n">Moment of inertia kg m²</th><th class="n">Radius of gyration m</th><th class="n">I gradient ÷ uniform</th></tr></thead><tbody>` +
-  M.map(m => `<tr><td><b>${m.f}</b></td><td class="n">${m.g.toFixed(2)}</td><td class="n">${m.gr[0].toFixed(2)} (${m.gr[1].toFixed(2)}–${m.gr[2].toFixed(2)})</td><td class="n">${m.cs[0]} (${m.cs[1]}–${m.cs[2]})</td><td class="n">${m.I}</td><td class="n">${m.rg}</td><td class="n">${m.ir.toFixed(2)}</td></tr>`).join("") + "</tbody>";
+document.getElementById("tgrad").innerHTML = `<thead><tr><th>Floe</th><th class="n">Gradient m/km</th><th class="n">Mass with gradient ÷ uniform</th><th class="n">Moment of inertia kg m²</th><th class="n">Radius of gyration m</th><th class="n">I gradient ÷ uniform</th></tr></thead><tbody>` +
+  M.map(m => `<tr><td><b>${m.f}</b></td><td class="n">${m.g.toFixed(2)}</td><td class="n">${m.gr[0].toFixed(2)} (${m.gr[1].toFixed(2)}–${m.gr[2].toFixed(2)})</td><td class="n">${m.I}</td><td class="n">${m.rg}</td><td class="n">${m.ir.toFixed(2)}</td></tr>`).join("") + "</tbody>";
 document.getElementById("tis").innerHTML = `<thead><tr><th>Floe</th><th>Pass (UTC)</th><th>Closest beam</th><th>Data on the floe</th></tr></thead><tbody>` + IS.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("") + "</tbody>";
 }
 </script>

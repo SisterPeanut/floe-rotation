@@ -112,7 +112,7 @@ footer a{color:#fff}
 <body>
 <header id="top" class="band">
  <div class="wrap">
-  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#com">Rotation &amp; centre</a><a href="#method">Method</a><a href="thickness.html">Thickness</a><a href="mass.html">Mass</a><a href="satellite.html">Satellite</a><a href="#data">Data</a></nav>
+  <nav><b>Floe rotation sets</b><a href="#floes">Floes</a><a href="#method">Method</a><a href="thickness.html">Thickness</a><a href="mass.html">Mass</a><a href="satellite.html">Satellite</a><a href="#data">Data</a></nav>
   <div class="hero">
    <div>
     <h1>Rotation of sea-ice floes from buoys on the same floe</h1>
@@ -130,43 +130,9 @@ footer a{color:#fff}
 <section id="floes" class="band">
  <div class="wrap">
   <h2>The floes</h2>
-  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys. <a href="#com">What rotation and centre mean here →</a> F5–F7 were deployed during the Canada–Sweden Arctic Ocean 2026 expedition on Oden, at ice stations IS14, IS17 and IS18.</p>
+  <p class="story" style="max-width:70ch">Each set is one floe and the buoys on it. Rotation is anticlockwise-positive and measured from the start of each rigid segment. Triplets use a rigid-body fit of the triangle; pairs use the direction of the line between the two buoys. F5–F7 were deployed during the Canada–Sweden Arctic Ocean 2026 expedition on Oden, at ice stations IS14, IS17 and IS18.</p>
   <div class="jump" id="jump"></div>
   <div id="list"><p>Loading floe data…</p></div>
- </div>
-</section>
-
-<section id="com" class="band" style="background:var(--zone)">
- <div class="wrap">
-  <h2>Rotation and centre: what the words mean on this site</h2>
-  <p class="story" style="max-width:76ch">"Rotation" and "centre" each turn up on several pages, measured in different ways. This is what each one is, how it is made, and where it is used.</p>
-  <div class="cols" style="margin-top:14px">
-   <div>
-    <h3 style="margin-bottom:8px">Rotation: one measured angle, and where it is used</h3>
-    <div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>What it is and how it is made</th><th>Where</th></tr></thead><tbody>
-     <tr><td><b>Floe rotation</b><br><small>the main result</small></td><td>How far the floe has turned since the start of a rigid segment, anticlockwise +, hourly. <b>Pairs:</b> the change in direction of the line between the two buoys. <b>Triplets</b> (F1, F2, F5): a rigid-body (Kabsch) fit of the buoy triangle. It is zero at each segment start, so after a break (F6, 25–27 Sep) it starts again from 0.</td><td><a href="#floes">Floes</a>, <code>F*_rotation.csv</code></td></tr>
-     <tr><td><b>Rotation rate</b></td><td>The time derivative of the floe rotation, in °/h. For a rigid floe the vorticity is twice the rotation rate.</td><td><code>rotation_rate_deg_h</code></td></tr>
-     <tr><td><b>Turn between survey and image</b></td><td>The <i>same</i> buoy-pair angle, taken as the change between the thickness survey and a satellite image. It is used only to turn the GEM-2 tracks onto the floe outline. It is not a separate measurement.</td><td><a href="mass.html#f5">Mass</a></td></tr>
-     <tr><td><b>Rotation during a survey</b></td><td>Not removed from the survey courses: under about 1° in the 1–3 h of walking. Only the drift is removed.</td><td><a href="thickness.html">Thickness</a></td></tr>
-    </tbody></table></div>
-    <p style="font-size:14px;color:var(--mute)">On a rigid floe every point turns by the same angle. So the rotation does not depend on which centre is used, but positions and velocities do.</p>
-   </div>
-   <div>
-    <h3 style="margin-bottom:8px">Centre: three different points</h3>
-    <div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>What it is and how it is made</th><th>Where</th></tr></thead><tbody>
-     <tr><td><b>Buoy centre</b></td><td>Midpoint of the two buoys, or the mean of the three. Geometry of the buoys only, available for all floes and all times. It is also the centre of the 10 km satellite crops.</td><td><code>x/y_centre_3413_m</code>, <code>lat/lon_centre</code> in the rotation files; map tracks</td></tr>
-     <tr><td><b>Floe centroid</b></td><td>The area centroid of the hand-corrected floe outline in the Sentinel-1 images. With uniform thickness this <b>is the centre of mass</b>. Only for F5–F7.</td><td><a href="satellite.html">Satellite</a>, <code>floe_shapes.csv</code>, <code>buoy_offsets.csv</code></td></tr>
-     <tr><td><b>Centre of mass with a thickness gradient</b></td><td>The mass-weighted centre if thickness varies linearly across the floe, from a plane fitted to the GEM-2 surveys. It lies 8–77 m from the centroid, within the uncertainty, so <b>the centroid is used as the centre of mass</b>.</td><td><a href="mass.html#gradient">Mass</a></td></tr>
-    </tbody></table></div>
-    <h3 style="margin:16px 0 6px">How far the buoy centre is from the floe centroid</h3>
-    <div class="scroll"><table><thead><tr><th>Floe</th><th>Image</th><th class="n">Buoy centre → centroid</th></tr></thead><tbody>
-     <tr><td>F5</td><td>31 Aug, 5 Sep</td><td class="n">415 m, 220 m</td></tr>
-     <tr><td>F6</td><td>5 Sep, 6 Sep</td><td class="n">150 m, 200 m</td></tr>
-     <tr><td>F7</td><td>7 Sep</td><td class="n">720 m</td></tr>
-    </tbody></table></div>
-    <p style="font-size:14px;color:var(--mute)">The rotation files still give the buoy centre. To follow the centre of mass instead, add each buoy's fixed offset from the centroid (<code>buoy_offsets.csv</code> on the <a href="satellite.html">satellite page</a>), turned by the floe rotation since the image.</p>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -215,7 +181,7 @@ footer a{color:#fff}
      <tr><td><code>rotation_rate_deg_h</code></td><td>Centred difference over neighbouring valid points</td></tr>
      <tr><td><code>sep_m</code></td><td>Pair separation (true metres)</td></tr>
      <tr><td><code>fit_rms_m</code></td><td>Triplet rigid-fit residual; for pairs, separation minus its median</td></tr>
-     <tr><td><code>x/y_centre_3413_m</code>, <code>lat/lon_centre</code></td><td>Buoy centre: midpoint or mean of the buoys, <b>not</b> the floe's centre of mass (<a href="#com">see Rotation &amp; centre</a>)</td></tr>
+     <tr><td><code>x/y_centre_3413_m</code>, <code>lat/lon_centre</code></td><td>Buoy centre: midpoint of the two buoys, or the mean of the three</td></tr>
      <tr><td><code>baseline_azimuth_true_deg</code></td><td>Pairs only: geodesic azimuth A→B from true north</td></tr>
     </tbody></table></div>
    </div>
